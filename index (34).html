@@ -1,0 +1,4962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>You cut the wrong half — a memo to advertising</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'Departure Mono';
+    src: url('https://cdn.jsdelivr.net/gh/rektdeckard/departure-mono@main/fonts/webfonts/DepartureMono-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --paper:        #efe9d8;       /* warmer chart paper */
+    --paper-deep:   #e3dcc7;
+    --grid:         #c0b89e;
+    --ink:          #0d1b2e;       /* deep navy ink */
+    --ink-soft:     #2a3a55;
+    --hot:          #ff2e6b;       /* HOT MAGENTA — the violence color */
+    --hot-deep:     #b51848;
+    --acid:         #c9ff2d;       /* acid lime — used in collision */
+    --acid-deep:    #5e7a0c;
+    --mustard:      #f5a623;       /* warm mustard for hot circuits */
+    --mustard-deep: #a06a0c;
+    --pass:         #1c6b3a;
+    --rule:         #0d1b2e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Instrument Sans', system-ui, sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+    font-size: 20px;
+    line-height: 1.45;
+    letter-spacing: -0.005em;
+  }
+
+  /* paper grain */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 200;
+    opacity: 0.32;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.06  0 0 0 0 0.1  0 0 0 0 0.18  0 0 0 0.1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  /* in-prose serif italics for emphasis */
+  em, i { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: 0; color: inherit; }
+
+  /* ============== COVER — TYPOGRAPHIC RIOT ============== */
+  .cover {
+    min-height: 100vh;
+    padding: 50px 6vw 60px;
+    position: relative;
+    background: var(--paper);
+    overflow: hidden;
+  }
+
+  .cover-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-top: 6px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding: 16px 0 14px;
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .cover-meta .lab {
+    background: var(--hot);
+    color: var(--paper);
+    padding: 4px 12px;
+    font-family: 'Instrument Sans', sans-serif;
+    text-transform: none;
+    letter-spacing: -0.005em;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .cover-question {
+    margin: 60px 0 30px;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(46px, 9vw, 130px);
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    color: var(--ink);
+    max-width: 1400px;
+  }
+  .cover-question .what {
+    color: var(--hot);
+    font-style: italic;
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+  }
+  .cover-question .swatch {
+    background: var(--acid);
+    padding: 0 14px;
+    display: inline-block;
+    transform: rotate(-1deg);
+    margin: 0 4px;
+  }
+
+  .cover-collision {
+    margin: 80px 0 50px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: stretch;
+  }
+  .cover-tile {
+    padding: 36px 32px 40px;
+    border: 4px solid var(--ink);
+    position: relative;
+  }
+  .cover-tile.peak { background: var(--mustard); }
+  .cover-tile.valley { background: var(--ink); color: var(--paper); transform: translateY(20px); }
+  .cover-tile .tile-tag {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .cover-tile.peak .tile-tag { color: var(--ink); }
+  .cover-tile.valley .tile-tag { color: var(--hot); }
+  .cover-tile h2 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 4vw, 50px);
+    line-height: 0.96;
+    letter-spacing: -0.025em;
+    margin-bottom: 14px;
+  }
+  .cover-tile.peak h2 { color: var(--ink); }
+  .cover-tile.valley h2 { color: var(--paper); }
+  .cover-tile .big-number {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(80px, 14vw, 200px);
+    line-height: 1;
+    margin: 12px 0 6px;
+    letter-spacing: -0.03em;
+  }
+  .cover-tile.peak .big-number { color: var(--ink); }
+  .cover-tile.valley .big-number { color: var(--hot); }
+  .cover-tile .tile-foot {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 18px;
+    line-height: 1.35;
+    margin-top: 14px;
+  }
+  .cover-tile.peak .tile-foot { color: var(--ink); }
+  .cover-tile.valley .tile-foot { color: var(--paper); opacity: 0.85; }
+
+  .cover-deck {
+    margin-top: 70px;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.32;
+    color: var(--ink);
+    max-width: 1100px;
+    border-top: 1px solid var(--ink);
+    padding-top: 22px;
+  }
+  .cover-deck strong {
+    background: var(--acid);
+    padding: 0 8px;
+    font-style: normal;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 600;
+  }
+
+  /* ============== § I — THE STRAWBERRY MOMENT ============== */
+  .strawberry {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 100px 6vw 110px;
+    border-top: 8px solid var(--hot);
+    position: relative;
+    overflow: hidden;
+  }
+  .strawberry::before {
+    content: "JAGGED";
+    position: absolute;
+    top: 30px;
+    right: -50px;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: 280px;
+    letter-spacing: -0.05em;
+    color: rgba(255, 46, 107, 0.12);
+    line-height: 1;
+    pointer-events: none;
+    transform: rotate(-8deg);
+  }
+  .strawberry .label {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    color: var(--acid);
+    margin-bottom: 30px;
+    position: relative;
+  }
+  .strawberry .strawberry-q {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(44px, 7vw, 96px);
+    line-height: 0.94;
+    letter-spacing: -0.035em;
+    margin-bottom: 30px;
+    max-width: 1200px;
+    position: relative;
+  }
+  .strawberry .strawberry-q .word {
+    background: var(--hot);
+    padding: 0 18px;
+    color: var(--paper);
+    display: inline-block;
+    margin: 0 4px;
+  }
+  .strawberry .strawberry-q .word-acid {
+    background: var(--acid);
+    padding: 0 18px;
+    color: var(--ink);
+    display: inline-block;
+    font-style: italic;
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+  }
+  .strawberry .reveal {
+    margin-top: 50px;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(28px, 4vw, 52px);
+    line-height: 1.15;
+    color: var(--paper);
+    max-width: 1100px;
+    position: relative;
+  }
+  .strawberry .reveal strong {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 0 12px;
+    font-style: normal;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+  }
+  .strawberry .reveal .gold {
+    color: var(--mustard);
+    font-weight: 700;
+    font-style: italic;
+  }
+
+  /* ============== § II — TWO PICTURES, NO CHART ============== */
+  .pictures {
+    padding: 100px 6vw 110px;
+    background: var(--paper);
+    border-top: 1px solid var(--ink);
+  }
+  .pictures-headline {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(40px, 7vw, 96px);
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    margin-bottom: 50px;
+    max-width: 1200px;
+  }
+  .pictures-headline em {
+    color: var(--hot);
+  }
+  .pictures-headline .strike {
+    text-decoration: line-through;
+    text-decoration-thickness: 6px;
+    text-decoration-color: var(--hot);
+    color: var(--ink-soft);
+  }
+
+  .picture-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 60px;
+  }
+  .picture {
+    border: 4px solid var(--ink);
+    padding: 30px 28px 36px;
+    position: relative;
+  }
+  .picture.win { background: var(--mustard); color: var(--ink); }
+  .picture.fail { background: var(--ink); color: var(--paper); }
+  .picture .picture-stamp {
+    position: absolute;
+    top: -18px;
+    left: 24px;
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    padding: 4px 14px;
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+  .picture.fail .picture-stamp {
+    background: var(--hot);
+    color: var(--paper);
+    border-color: var(--hot);
+  }
+  .picture-icon {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(70px, 12vw, 170px);
+    line-height: 0.95;
+    margin: 18px 0 16px;
+    letter-spacing: -0.03em;
+  }
+  .picture.win .picture-icon { color: var(--ink); }
+  .picture.fail .picture-icon { color: var(--hot); }
+  .picture-caption {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 22px;
+    line-height: 1.35;
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+  .picture-detail {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 18px;
+    line-height: 1.45;
+    opacity: 0.88;
+  }
+
+  .pictures-aside {
+    margin-top: 40px;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.3;
+    max-width: 1100px;
+    color: var(--ink);
+  }
+  .pictures-aside strong {
+    background: var(--acid);
+    padding: 0 8px;
+    font-style: normal;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 600;
+  }
+
+  /* ============== § III — WHAT IS THIS WALL? ============== */
+  .wall {
+    padding: 100px 6vw 110px;
+    background: var(--acid);
+    color: var(--ink);
+    border-top: 8px solid var(--ink);
+    border-bottom: 8px solid var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  .wall .label {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    color: var(--hot-deep);
+    margin-bottom: 26px;
+    text-transform: uppercase;
+  }
+  .wall h2 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(54px, 9vw, 130px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: 30px;
+    max-width: 1300px;
+  }
+  .wall h2 em { color: var(--hot); }
+  .wall .lead {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(26px, 3.4vw, 40px);
+    line-height: 1.25;
+    color: var(--ink);
+    max-width: 1100px;
+    margin-bottom: 50px;
+  }
+
+  .gut-punch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 40px 0;
+  }
+  .gp {
+    background: var(--paper);
+    border: 4px solid var(--ink);
+    padding: 26px 24px 30px;
+    transform: rotate(-0.5deg);
+  }
+  .gp:nth-child(2) { transform: rotate(0.5deg); }
+  .gp:nth-child(3) { transform: rotate(-0.5deg); background: var(--ink); color: var(--paper); }
+  .gp:nth-child(3) .gp-tag { color: var(--hot); }
+  .gp:nth-child(3) .gp-pair-num { color: var(--hot); }
+  .gp-tag {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--hot-deep);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .gp-title {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: 26px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 22px;
+    min-height: 80px;
+  }
+  .gp-pair {
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed currentColor;
+  }
+  .gp-pair:last-child { border-bottom: none; }
+  .gp-pair-num {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    color: var(--mustard-deep);
+    margin-bottom: 6px;
+  }
+  .gp-pair-val {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .gp-pair-sub {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 17px;
+    line-height: 1.35;
+    margin-top: 6px;
+  }
+  .gp-source {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    margin-top: 12px;
+    opacity: 0.7;
+  }
+
+  /* ============== § IV — THE BIG PULL — Imas vs Toner ============== */
+  .versus {
+    padding: 0;
+    background: var(--paper);
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .versus-side {
+    padding: 90px 5vw 90px;
+    position: relative;
+    min-height: 80vh;
+  }
+  .versus-side.imas {
+    background: var(--mustard);
+    color: var(--ink);
+    border-right: 4px solid var(--ink);
+  }
+  .versus-side.toner {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .versus-stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+  }
+  .versus-side.toner .versus-stamp { color: var(--hot); }
+  .versus-quote {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(40px, 5.5vw, 76px);
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+    margin-bottom: 30px;
+  }
+  .versus-side.toner .versus-quote em { color: var(--hot); }
+  .versus-side.imas .versus-quote em { color: var(--hot-deep); }
+  .versus-side .who {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.35;
+    margin-top: 22px;
+  }
+  .versus-side.imas .who { color: var(--ink); }
+  .versus-side.toner .who { color: var(--paper); }
+  .versus-side .receipts {
+    margin-top: 30px;
+    padding-top: 18px;
+    border-top: 2px solid currentColor;
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 19px;
+    line-height: 1.45;
+  }
+  .versus-side .receipts strong {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 0 8px;
+    font-weight: 700;
+  }
+  .versus-side.imas .receipts strong { background: var(--ink); color: var(--mustard); }
+
+  .recursive-callout {
+    margin: 30px 0 50px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 36px 36px 40px;
+    border: 4px solid var(--hot);
+    position: relative;
+  }
+  .recursive-callout::before {
+    content: "↺";
+    position: absolute;
+    top: 18px;
+    right: 28px;
+    font-family: 'Instrument Serif', serif;
+    font-size: 90px;
+    line-height: 1;
+    color: var(--hot);
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .recursive-callout .stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--hot);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .recursive-callout h3 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 0.96;
+    letter-spacing: -0.025em;
+    margin-bottom: 16px;
+    color: var(--paper);
+  }
+  .recursive-callout h3 em {
+    color: var(--hot);
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .recursive-callout p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: clamp(17px, 2vw, 21px);
+    line-height: 1.5;
+    color: var(--paper);
+    max-width: 1100px;
+    margin-bottom: 12px;
+  }
+  .recursive-callout p:last-child { margin-bottom: 0; }
+  .recursive-callout p strong {
+    background: var(--hot);
+    color: var(--paper);
+    padding: 0 6px;
+    font-weight: 700;
+  }
+  .recursive-callout p em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  /* ============== § XII — THE SHELF IS MOVING (AEO) ============== */
+  .shelf {
+    padding: 100px 6vw 110px;
+    background: var(--paper);
+    color: var(--ink);
+    border-top: 8px solid var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  .shelf::before {
+    content: "ANSWER";
+    position: absolute;
+    top: 60px;
+    right: -50px;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: 280px;
+    letter-spacing: -0.05em;
+    color: rgba(255, 46, 107, 0.06);
+    line-height: 1;
+    pointer-events: none;
+    transform: rotate(-6deg);
+  }
+  .shelf .label {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    color: var(--hot);
+    margin-bottom: 26px;
+    text-transform: uppercase;
+    position: relative;
+  }
+  .shelf h2 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(50px, 8vw, 120px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: 30px;
+    max-width: 1300px;
+    color: var(--ink);
+    position: relative;
+  }
+  .shelf h2 em { color: var(--hot); }
+  .shelf h2 .acid-bg {
+    background: var(--acid);
+    padding: 0 12px;
+    display: inline-block;
+  }
+  .shelf .lead {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.3;
+    color: var(--ink);
+    max-width: 1100px;
+    margin-bottom: 50px;
+    position: relative;
+  }
+
+  /* The doom loop diagram — three nodes, hot/jagged, cold/agency, hot/jagged */
+  .doom-loop {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 50px 40px 56px;
+    margin: 50px 0;
+    border: 4px solid var(--ink);
+    position: relative;
+  }
+  .doom-loop .stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--acid);
+    margin-bottom: 28px;
+    text-transform: uppercase;
+  }
+  .doom-loop .loop-grid {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr 60px 1fr;
+    gap: 0;
+    align-items: stretch;
+  }
+  .doom-loop .loop-node {
+    padding: 24px 22px 26px;
+    border: 3px solid var(--paper);
+    position: relative;
+  }
+  .doom-loop .loop-node.make { background: var(--hot); color: var(--paper); border-color: var(--hot); }
+  .doom-loop .loop-node.middle { background: var(--mustard); color: var(--ink); border-color: var(--mustard); }
+  .doom-loop .loop-node.serve { background: var(--hot); color: var(--paper); border-color: var(--hot); }
+  .doom-loop .loop-arrow {
+    background: var(--acid);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 48px;
+    border: 3px solid var(--acid);
+  }
+  .doom-loop .loop-arrow::before { content: "→"; }
+  .doom-loop .loop-num {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .doom-loop .loop-node.middle .loop-num { color: var(--mustard-deep); }
+  .doom-loop .loop-node h4 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(22px, 2.6vw, 30px);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    margin-bottom: 10px;
+  }
+  .doom-loop .loop-node p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .doom-loop .loop-foot {
+    margin-top: 28px;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(20px, 2.4vw, 28px);
+    line-height: 1.35;
+    color: var(--paper);
+    border-top: 2px solid var(--hot);
+    padding-top: 18px;
+  }
+  .doom-loop .loop-foot strong {
+    background: var(--hot);
+    color: var(--paper);
+    padding: 0 8px;
+    font-style: normal;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+  }
+
+  .shelf-receipts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin: 40px 0;
+  }
+  .shelf-receipt {
+    background: var(--paper);
+    border: 4px solid var(--ink);
+    padding: 22px 20px 22px;
+  }
+  .shelf-receipt.flip { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .shelf-receipt .num {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1;
+    color: var(--hot);
+    letter-spacing: -0.025em;
+    margin-bottom: 6px;
+  }
+  .shelf-receipt.flip .num { color: var(--acid); }
+  .shelf-receipt .label-small {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .shelf-receipt.flip .label-small { color: rgba(238,232,216,0.7); }
+  .shelf-receipt p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    color: inherit;
+  }
+
+  .citation-block {
+    margin-top: 40px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 32px 30px 34px;
+    border: 4px solid var(--ink);
+    border-left: 12px solid var(--mustard);
+  }
+  .citation-block .stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--mustard);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .citation-block h3 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    margin-bottom: 18px;
+  }
+  .citation-block .cite-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .citation-block .cite-cell {
+    border-left: 3px solid var(--hot);
+    padding: 4px 0 4px 14px;
+  }
+  .citation-block .cite-engine {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: var(--mustard);
+    margin-bottom: 8px;
+  }
+  .citation-block .cite-source {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.3;
+    color: var(--paper);
+  }
+  .citation-block .cite-source em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--hot);
+  }
+  .citation-block p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--paper);
+  }
+  .citation-block strong {
+    background: var(--mustard);
+    color: var(--ink);
+    padding: 0 6px;
+    font-weight: 700;
+  }
+
+  .shelf-summary {
+    margin-top: 50px;
+    background: var(--hot);
+    color: var(--paper);
+    padding: 40px 36px 44px;
+    border: 4px solid var(--hot);
+  }
+  .shelf-summary p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(26px, 3.4vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--paper);
+    max-width: 1200px;
+  }
+  .shelf-summary p em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    background: var(--paper);
+    color: var(--hot);
+    padding: 0 10px;
+  }
+
+  /* ============== § VI — THE ANA BRAND-SIDE VOICE ============== */
+  .ana {
+    padding: 100px 6vw 110px;
+    background: var(--paper);
+    color: var(--ink);
+    border-top: 8px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  .ana .label {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    color: var(--hot);
+    margin-bottom: 26px;
+    text-transform: uppercase;
+  }
+  .ana h2 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(50px, 8vw, 120px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: 30px;
+    max-width: 1300px;
+    color: var(--ink);
+  }
+  .ana h2 em { color: var(--hot); }
+  .ana .lead {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.3;
+    color: var(--ink);
+    max-width: 1100px;
+    margin-bottom: 50px;
+  }
+
+  .liodice-quote {
+    background: var(--mustard);
+    color: var(--ink);
+    padding: 50px 44px 52px;
+    margin: 40px 0;
+    border: 4px solid var(--ink);
+  }
+  .liodice-quote .stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--hot-deep);
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+  .liodice-quote q {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(34px, 5vw, 68px);
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    display: block;
+    quotes: "\201C" "\201D";
+    text-indent: -0.4em;
+    padding-left: 0.4em;
+  }
+  .liodice-quote q em {
+    background: var(--ink);
+    color: var(--mustard);
+    padding: 0 12px;
+    font-style: italic;
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+  }
+  .liodice-quote .attr {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(17px, 2vw, 22px);
+    line-height: 1.4;
+    color: var(--ink);
+    margin-top: 26px;
+    border-top: 2px solid var(--ink);
+    padding-top: 16px;
+  }
+  .liodice-quote .attr strong {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0 8px;
+    font-weight: 700;
+    font-style: normal;
+    font-family: 'Instrument Sans', sans-serif;
+  }
+
+  .word-of-year {
+    margin: 40px 0;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 36px 36px 40px;
+    border: 4px solid var(--ink);
+    text-align: center;
+  }
+  .word-of-year .stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--acid);
+    margin-bottom: 22px;
+    text-transform: uppercase;
+  }
+  .word-of-year .words {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(48px, 8vw, 110px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--paper);
+  }
+  .word-of-year .words .a { color: var(--mustard); }
+  .word-of-year .words .b { color: var(--hot); }
+  .word-of-year .words .conj {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    color: var(--paper);
+    font-size: 0.55em;
+    font-style: normal;
+    margin: 0 16px;
+    vertical-align: middle;
+  }
+  .word-of-year .foot {
+    margin-top: 22px;
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 18px;
+    line-height: 1.45;
+    color: var(--paper);
+    opacity: 0.85;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .governance-block {
+    margin-top: 40px;
+    background: var(--hot);
+    color: var(--paper);
+    padding: 40px 36px 44px;
+    border: 4px solid var(--hot);
+  }
+  .governance-block .stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--paper);
+    opacity: 0.85;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .governance-block h3 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 0.96;
+    letter-spacing: -0.025em;
+    margin-bottom: 22px;
+    color: var(--paper);
+  }
+  .governance-block h3 em {
+    background: var(--paper);
+    color: var(--hot);
+    padding: 0 10px;
+    font-style: italic;
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+  }
+  .governance-block .gov-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin: 24px 0 28px;
+  }
+  .governance-block .gov-stat {
+    border-left: 4px solid var(--paper);
+    padding: 4px 0 4px 16px;
+  }
+  .governance-block .gov-num {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(38px, 5vw, 60px);
+    line-height: 1;
+    color: var(--paper);
+    letter-spacing: -0.025em;
+    margin-bottom: 6px;
+  }
+  .governance-block .gov-label {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.35;
+    color: var(--paper);
+    opacity: 0.92;
+  }
+  .governance-block p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--paper);
+    max-width: 1100px;
+  }
+  .governance-block p strong {
+    background: var(--paper);
+    color: var(--hot);
+    padding: 0 6px;
+    font-weight: 700;
+  }
+  .governance-block p em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .adage-callout {
+    margin-top: 30px;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 28px 32px 30px;
+    border: 4px solid var(--ink);
+    border-left: 12px solid var(--hot);
+  }
+  .adage-callout .stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--hot);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .adage-callout q {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(24px, 3vw, 38px);
+    line-height: 1.2;
+    color: var(--ink);
+    display: block;
+    quotes: "\201C" "\201D";
+  }
+  .adage-callout .ad-attr {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--ink);
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--ink-soft);
+    opacity: 0.85;
+  }
+
+  /* ============== § VIb — THE MIRAGE ============== */
+  .mirage {
+    padding: 100px 6vw 110px;
+    background: var(--ink);
+    color: var(--paper);
+    border-top: 8px solid var(--hot);
+    border-bottom: 1px solid var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  .mirage::before {
+    content: "MIRAGE";
+    position: absolute;
+    top: 50px;
+    right: -40px;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: 320px;
+    letter-spacing: -0.05em;
+    color: rgba(201, 255, 45, 0.05);
+    line-height: 1;
+    pointer-events: none;
+    transform: rotate(-4deg);
+  }
+  .mirage .label {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    color: var(--acid);
+    margin-bottom: 26px;
+    text-transform: uppercase;
+    position: relative;
+  }
+  .mirage h2 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(50px, 8vw, 120px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: 30px;
+    max-width: 1300px;
+    color: var(--paper);
+    position: relative;
+  }
+  .mirage h2 em { color: var(--hot); }
+  .mirage h2 .acid-bg {
+    background: var(--acid);
+    color: var(--ink);
+    padding: 0 12px;
+    display: inline-block;
+    font-style: normal;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+  }
+  .mirage .lead {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.3;
+    color: var(--paper);
+    opacity: 0.92;
+    max-width: 1100px;
+    margin-bottom: 50px;
+    position: relative;
+  }
+
+  .hobbib-quote {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 50px 44px 52px;
+    margin: 50px 0;
+    border: 4px solid var(--paper);
+  }
+  .hobbib-quote .stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--hot);
+    margin-bottom: 22px;
+    text-transform: uppercase;
+  }
+  .hobbib-quote q {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 4.5vw, 56px);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    display: block;
+    quotes: "\201C" "\201D";
+  }
+  .hobbib-quote q em {
+    background: var(--hot);
+    color: var(--paper);
+    padding: 0 10px;
+    font-style: italic;
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+  }
+  .hobbib-quote .h-attr {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.4;
+    color: var(--ink);
+    margin-top: 24px;
+    border-top: 2px solid var(--ink);
+    padding-top: 14px;
+  }
+
+  .mirage-receipts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 40px 0;
+  }
+  .m-receipt {
+    background: rgba(255,46,107,0.12);
+    border: 4px solid var(--hot);
+    padding: 26px 24px 28px;
+    color: var(--paper);
+  }
+  .m-receipt.acid {
+    background: rgba(201,255,45,0.1);
+    border-color: var(--acid);
+  }
+  .m-receipt .m-stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: var(--hot);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .m-receipt.acid .m-stamp { color: var(--acid); }
+  .m-receipt .m-num {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(54px, 7vw, 96px);
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    color: var(--paper);
+    margin-bottom: 8px;
+  }
+  .m-receipt.acid .m-num { color: var(--acid); }
+  .m-receipt h4 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(20px, 2.4vw, 26px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+    color: var(--paper);
+  }
+  .m-receipt p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--paper);
+    opacity: 0.92;
+  }
+  .m-receipt p strong {
+    background: var(--paper);
+    color: var(--hot);
+    padding: 0 4px;
+    font-weight: 700;
+  }
+  .m-receipt.acid p strong {
+    background: var(--acid);
+    color: var(--ink);
+  }
+
+  .retention-flip {
+    background: var(--mustard);
+    color: var(--ink);
+    padding: 40px 36px 44px;
+    margin: 40px 0;
+    border: 4px solid var(--mustard);
+  }
+  .retention-flip .stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--ink);
+    opacity: 0.7;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+  .retention-flip h3 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 4vw, 50px);
+    line-height: 0.96;
+    letter-spacing: -0.025em;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+  .retention-flip h3 em {
+    color: var(--hot-deep);
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .retention-flip p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 1100px;
+    margin-bottom: 14px;
+  }
+  .retention-flip p:last-child { margin-bottom: 0; }
+  .retention-flip strong {
+    background: var(--ink);
+    color: var(--mustard);
+    padding: 0 6px;
+    font-weight: 700;
+  }
+  .retention-flip em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .mirage-summary {
+    margin-top: 50px;
+    background: var(--hot);
+    color: var(--paper);
+    padding: 40px 36px 44px;
+    border: 4px solid var(--hot);
+  }
+  .mirage-summary p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(24px, 3.2vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+    max-width: 1200px;
+  }
+  .mirage-summary p em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    background: var(--paper);
+    color: var(--hot);
+    padding: 0 10px;
+  }
+
+  /* ============== § VIb — THE WALL STREET VIEW ============== */
+  .wallstreet {
+    padding: 100px 6vw 110px;
+    background: var(--paper);
+    color: var(--ink);
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  .wallstreet .label {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    color: var(--hot);
+    margin-bottom: 26px;
+    text-transform: uppercase;
+  }
+  .wallstreet h2 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(50px, 8vw, 120px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: 30px;
+    max-width: 1300px;
+  }
+  .wallstreet h2 em { color: var(--hot); }
+  .wallstreet .lead {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.3;
+    color: var(--ink);
+    max-width: 1100px;
+    margin-bottom: 50px;
+  }
+
+  .selloff-bar {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 32px 32px 36px;
+    margin: 40px 0;
+    border: 4px solid var(--ink);
+  }
+  .selloff-bar .stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--acid);
+    margin-bottom: 22px;
+    text-transform: uppercase;
+  }
+  .selloff-bar .selloff-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .selloff-bar .selloff-cell {
+    border-left: 3px solid var(--hot);
+    padding-left: 14px;
+  }
+  .selloff-bar .selloff-name {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.005em;
+    color: var(--paper);
+    margin-bottom: 4px;
+  }
+  .selloff-bar .selloff-pct {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(36px, 5vw, 60px);
+    line-height: 1;
+    color: var(--hot);
+    letter-spacing: -0.025em;
+  }
+  .selloff-bar .selloff-foot {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--paper);
+    opacity: 0.85;
+    margin-top: 14px;
+    padding-top: 16px;
+    border-top: 1px dashed rgba(238,232,216,0.3);
+  }
+
+  .ws-quotes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin: 30px 0;
+  }
+  .ws-quote {
+    background: var(--paper);
+    border: 4px solid var(--ink);
+    padding: 28px 26px 28px;
+  }
+  .ws-quote.featured {
+    background: var(--hot);
+    color: var(--paper);
+    border-color: var(--hot);
+    grid-column: span 2;
+    padding: 36px 32px 38px;
+  }
+  .ws-quote .ws-stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--hot);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .ws-quote.featured .ws-stamp { color: var(--paper); opacity: 0.9; }
+  .ws-quote q {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(22px, 2.6vw, 32px);
+    line-height: 1.25;
+    color: var(--ink);
+    display: block;
+    quotes: "\201C" "\201D";
+  }
+  .ws-quote.featured q {
+    color: var(--paper);
+    font-size: clamp(28px, 3.8vw, 48px);
+    font-weight: 400;
+  }
+  .ws-quote .ws-attr {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--ink);
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--ink);
+  }
+  .ws-quote.featured .ws-attr {
+    color: var(--paper);
+    border-top-color: rgba(238,232,216,0.4);
+    font-weight: 500;
+  }
+
+  .stagwell-block {
+    margin-top: 50px;
+    background: var(--acid);
+    color: var(--ink);
+    padding: 40px 36px 44px;
+    border: 4px solid var(--ink);
+    border-left: 12px solid var(--ink);
+  }
+  .stagwell-block .stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--acid-deep);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .stagwell-block h3 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(32px, 4.5vw, 56px);
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+  .stagwell-block h3 em { color: var(--hot-deep); }
+  .stagwell-block p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 1100px;
+    margin-bottom: 14px;
+  }
+  .stagwell-block p:last-child { margin-bottom: 0; }
+  .stagwell-block strong {
+    background: var(--ink);
+    color: var(--acid);
+    padding: 0 8px;
+    font-weight: 700;
+  }
+  .stagwell-block em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  /* ============== § Xb — THE FOUR COLLAPSES ============== */
+  .collapses {
+    padding: 100px 6vw 110px;
+    background: var(--ink);
+    color: var(--paper);
+    border-top: 8px solid var(--acid);
+    border-bottom: 1px solid var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  .collapses .label {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    color: var(--acid);
+    margin-bottom: 26px;
+    text-transform: uppercase;
+  }
+  .collapses h2 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(50px, 8vw, 120px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: 30px;
+    max-width: 1300px;
+    color: var(--paper);
+  }
+  .collapses h2 em { color: var(--hot); }
+  .collapses .lead {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.3;
+    color: var(--paper);
+    opacity: 0.88;
+    max-width: 1100px;
+    margin-bottom: 50px;
+  }
+
+  .collapse-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .collapse {
+    padding: 32px 28px 36px;
+    border: 4px solid var(--paper);
+    background: rgba(255,255,255,0.04);
+  }
+  .collapse.c1 { background: var(--hot); color: var(--paper); border-color: var(--hot); }
+  .collapse.c2 { background: var(--mustard); color: var(--ink); border-color: var(--mustard); }
+  .collapse.c3 { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .collapse.c4 { background: var(--acid); color: var(--ink); border-color: var(--acid); }
+  .collapse .collapse-num {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .collapse.c1 .collapse-num { color: var(--paper); opacity: 0.9; }
+  .collapse.c2 .collapse-num { color: var(--mustard-deep); }
+  .collapse.c3 .collapse-num { color: var(--hot); }
+  .collapse.c4 .collapse-num { color: var(--acid-deep); }
+  .collapse h4 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 3.4vw, 42px);
+    line-height: 0.96;
+    letter-spacing: -0.025em;
+    margin-bottom: 14px;
+  }
+  .collapse h4 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .collapse p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 18px;
+    line-height: 1.45;
+    margin-bottom: 14px;
+  }
+  .collapse p:last-child { margin-bottom: 0; }
+  .collapse p strong {
+    font-weight: 700;
+  }
+  .collapse.c1 p strong { background: var(--paper); color: var(--hot-deep); padding: 0 6px; }
+  .collapse.c2 p strong { background: var(--ink); color: var(--mustard); padding: 0 6px; }
+  .collapse.c3 p strong { background: var(--hot); color: var(--paper); padding: 0 6px; }
+  .collapse.c4 p strong { background: var(--ink); color: var(--acid); padding: 0 6px; }
+
+  .collapse-summary {
+    margin-top: 50px;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 40px 36px 44px;
+    border: 4px solid var(--paper);
+    border-left: 12px solid var(--hot);
+  }
+  .collapse-summary .stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--hot);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .collapse-summary p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 600;
+    font-size: clamp(24px, 3vw, 38px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    max-width: 1200px;
+  }
+  .collapse-summary p em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--hot);
+  }
+
+  /* ============== § V — THE FORRESTER VOICE ============== */
+  .forrester {
+    padding: 100px 6vw 110px;
+    background: var(--mustard);
+    color: var(--ink);
+    border-top: 8px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  .forrester .label {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    color: var(--hot-deep);
+    margin-bottom: 26px;
+    text-transform: uppercase;
+  }
+  .forrester h2 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(50px, 8vw, 120px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: 30px;
+    max-width: 1300px;
+    color: var(--ink);
+  }
+  .forrester h2 em { color: var(--hot); }
+  .forrester .lead {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.3;
+    color: var(--ink);
+    max-width: 1100px;
+    margin-bottom: 50px;
+  }
+
+  .billboard-quote {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 60px 50px 60px;
+    margin: 50px 0;
+    border: 6px solid var(--ink);
+    position: relative;
+  }
+  .billboard-quote .pull-stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--acid);
+    margin-bottom: 26px;
+    text-transform: uppercase;
+  }
+  .billboard-quote q {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(40px, 6.5vw, 96px);
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+    color: var(--paper);
+    display: block;
+    quotes: "\201C" "\201D";
+    text-indent: -0.4em;
+    padding-left: 0.4em;
+  }
+  .billboard-quote q em {
+    background: var(--hot);
+    color: var(--paper);
+    padding: 0 12px;
+    font-style: italic;
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+  }
+  .billboard-quote q .acid-emph {
+    background: var(--acid);
+    color: var(--ink);
+    padding: 0 12px;
+    font-style: normal;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+  }
+  .billboard-quote .attribution {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(18px, 2vw, 24px);
+    line-height: 1.4;
+    color: var(--paper);
+    opacity: 0.85;
+    margin-top: 32px;
+    border-top: 2px solid rgba(238,232,216,0.3);
+    padding-top: 18px;
+  }
+
+  .forrester-receipts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 40px;
+  }
+  .freceipt {
+    background: var(--paper);
+    border: 4px solid var(--ink);
+    padding: 22px 20px 22px;
+  }
+  .freceipt .freceipt-num {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(38px, 4.5vw, 56px);
+    line-height: 1;
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .freceipt .freceipt-num.hot { color: var(--hot); }
+  .freceipt .freceipt-label {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .freceipt p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .pattisall-block {
+    margin-top: 40px;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 30px 32px 32px;
+    border: 4px solid var(--ink);
+    border-left: 12px solid var(--hot);
+  }
+  .pattisall-block .stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--hot-deep);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .pattisall-block p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: clamp(18px, 2.2vw, 24px);
+    line-height: 1.45;
+    color: var(--ink);
+    max-width: 1100px;
+    margin-bottom: 12px;
+  }
+  .pattisall-block p:last-child { margin-bottom: 0; }
+  .pattisall-block strong {
+    background: var(--ink);
+    color: var(--mustard);
+    padding: 0 8px;
+    font-weight: 700;
+  }
+  .pattisall-block em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  /* ============== § V — THE TRICK ============== */
+  .trick {
+    padding: 100px 6vw 120px;
+    background: var(--paper);
+  }
+  .trick .label {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    color: var(--hot);
+    margin-bottom: 26px;
+    text-transform: uppercase;
+  }
+  .trick h2 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(50px, 8vw, 120px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: 30px;
+    max-width: 1300px;
+  }
+  .trick h2 em { color: var(--hot); }
+  .trick .lead {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(26px, 3.4vw, 40px);
+    line-height: 1.28;
+    color: var(--ink);
+    max-width: 1100px;
+    margin-bottom: 60px;
+  }
+
+  .filter-stack {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin: 40px 0;
+    border: 4px solid var(--ink);
+  }
+  .filter-card {
+    padding: 36px 30px 40px;
+    position: relative;
+    border-right: 4px solid var(--ink);
+  }
+  .filter-card:last-child { border-right: none; }
+  .filter-card.f1 { background: var(--mustard); }
+  .filter-card.f2 { background: var(--paper-deep); }
+  .filter-card.f3 { background: var(--hot); color: var(--paper); }
+  .filter-card .filter-num {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    margin-bottom: 18px;
+  }
+  .filter-card.f3 .filter-num { color: var(--paper); opacity: 0.85; }
+  .filter-card h3 {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(48px, 6vw, 84px);
+    line-height: 0.95;
+    margin-bottom: 14px;
+    letter-spacing: -0.025em;
+  }
+  .filter-card .filter-q {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 600;
+    font-size: 22px;
+    line-height: 1.25;
+    margin-bottom: 22px;
+  }
+  .filter-card .filter-eg {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 18px;
+    line-height: 1.45;
+  }
+  .filter-card .yes {
+    background: var(--ink);
+    color: var(--acid);
+    padding: 2px 8px;
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-right: 4px;
+  }
+  .filter-card .no {
+    background: var(--paper);
+    color: var(--hot);
+    padding: 2px 8px;
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-right: 4px;
+    border: 1.5px solid var(--hot);
+  }
+  .filter-card.f3 .no {
+    background: var(--ink);
+    color: var(--hot);
+    border-color: var(--ink);
+  }
+
+  .trick-summary {
+    margin-top: 60px;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(28px, 3.6vw, 44px);
+    line-height: 1.22;
+    max-width: 1200px;
+    color: var(--ink);
+  }
+  .trick-summary .hot-tag {
+    background: var(--hot);
+    color: var(--paper);
+    padding: 0 10px;
+    font-style: normal;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+  }
+  .trick-summary .cold-tag {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0 10px;
+    font-style: normal;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+  }
+  .trick-summary .warm-tag {
+    background: var(--mustard);
+    color: var(--ink);
+    padding: 0 10px;
+    font-style: normal;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+  }
+
+  /* ============== § VI — DIAGNOSTIC, BIG ============== */
+  .diag {
+    padding: 100px 6vw 120px;
+    background: var(--ink);
+    color: var(--paper);
+    border-top: 8px solid var(--acid);
+    position: relative;
+    overflow: hidden;
+  }
+  .diag::before {
+    content: "?";
+    position: absolute;
+    top: -50px;
+    right: -40px;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 800px;
+    line-height: 0.8;
+    color: rgba(255, 46, 107, 0.08);
+    pointer-events: none;
+  }
+  .diag .label {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    color: var(--acid);
+    margin-bottom: 26px;
+    text-transform: uppercase;
+    position: relative;
+  }
+  .diag h2 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(52px, 8vw, 120px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    margin-bottom: 30px;
+    max-width: 1300px;
+    position: relative;
+  }
+  .diag h2 em { color: var(--hot); }
+  .diag h2 .acid { color: var(--acid); }
+  .diag .deck {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.3;
+    color: var(--paper);
+    opacity: 0.88;
+    max-width: 1000px;
+    margin-bottom: 50px;
+    position: relative;
+  }
+
+  .qbox {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 36px 36px 40px;
+    border: 4px solid var(--acid);
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .qbox-num {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    color: var(--hot);
+    margin-bottom: 16px;
+  }
+  .qbox-q {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 600;
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    margin-bottom: 26px;
+    max-width: 1000px;
+  }
+  .qbox-q .term {
+    background: var(--mustard);
+    padding: 0 10px;
+  }
+  .qbox-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .qbtn {
+    background: transparent;
+    border: 3px solid var(--ink);
+    color: var(--ink);
+    padding: 14px 24px;
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 16px;
+    letter-spacing: 0.16em;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.15s ease;
+    text-transform: uppercase;
+  }
+  .qbtn:hover { background: var(--ink); color: var(--paper); }
+  .qbtn.on {
+    background: var(--acid);
+    color: var(--ink);
+    border-color: var(--ink);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--ink);
+    font-weight: 700;
+  }
+
+  .verdict-row {
+    margin-top: 30px;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    border: 4px solid var(--acid);
+    position: relative;
+  }
+  .verdict-text-block {
+    padding: 36px;
+    border-right: 4px solid var(--acid);
+  }
+  .verdict-label {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    color: var(--hot);
+    margin-bottom: 14px;
+  }
+  .verdict-text {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .verdict-flap {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 36px;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(60px, 8vw, 110px);
+    line-height: 0.9;
+    text-align: center;
+    letter-spacing: -0.04em;
+    transition: background 0.25s ease, color 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .verdict-flap.flip {
+    animation: flap-flip 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  @keyframes flap-flip {
+    0%   { transform: scaleY(0.05); opacity: 0.4; }
+    40%  { transform: scaleY(1.08); opacity: 1; }
+    70%  { transform: scaleY(0.96); }
+    100% { transform: scaleY(1); }
+  }
+  .verdict-flap.idle { color: rgba(13,27,46,0.3); font-size: 56px; }
+  .verdict-flap.hot { background: var(--hot); color: var(--paper); }
+  .verdict-flap.warm { background: var(--mustard); color: var(--ink); }
+  .verdict-flap.cold { background: var(--ink); color: var(--acid); }
+
+  /* ============== § VII — JOBS, BIG ============== */
+  .jobs {
+    padding: 100px 6vw 120px;
+    background: var(--paper);
+    border-top: 1px solid var(--ink);
+  }
+  .jobs .label {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    color: var(--hot);
+    margin-bottom: 26px;
+    text-transform: uppercase;
+  }
+  .jobs h2 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(50px, 8vw, 120px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: 30px;
+    max-width: 1400px;
+  }
+  .jobs h2 em { color: var(--hot); }
+  .jobs .lead {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.28;
+    margin-bottom: 50px;
+    max-width: 1100px;
+  }
+
+  .jobs-stack {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    border: 4px solid var(--ink);
+  }
+  .jobs-col {
+    padding: 36px 28px 40px;
+    border-right: 4px solid var(--ink);
+    min-height: 480px;
+  }
+  .jobs-col:last-child { border-right: none; }
+  .jobs-col.hot { background: var(--hot); color: var(--paper); }
+  .jobs-col.warm { background: var(--mustard); color: var(--ink); }
+  .jobs-col.cold { background: var(--ink); color: var(--paper); }
+  .jobs-col .col-tag {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    margin-bottom: 14px;
+  }
+  .jobs-col.hot .col-tag { color: var(--paper); opacity: 0.85; }
+  .jobs-col.warm .col-tag { color: var(--ink); opacity: 0.7; }
+  .jobs-col.cold .col-tag { color: var(--acid); }
+  .jobs-col h4 {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(48px, 5.5vw, 80px);
+    line-height: 0.92;
+    margin-bottom: 16px;
+    letter-spacing: -0.025em;
+  }
+  .jobs-col .col-rule {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 19px;
+    line-height: 1.35;
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid currentColor;
+    font-weight: 500;
+  }
+  .jobs-col ul { list-style: none; padding: 0; }
+  .jobs-col li {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 19px;
+    line-height: 1.3;
+    margin-bottom: 16px;
+    padding-left: 0;
+    font-weight: 600;
+  }
+  .jobs-col li em {
+    display: block;
+    font-size: 16px;
+    margin-top: 2px;
+    opacity: 0.85;
+    font-weight: 400;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+  }
+
+  /* ============== § IIIb — DOCUMENTED FAILS WALL ============== */
+  .fails {
+    padding: 100px 6vw 110px;
+    background: var(--ink);
+    color: var(--paper);
+    border-top: 1px solid var(--ink);
+    border-bottom: 8px solid var(--hot);
+    position: relative;
+    overflow: hidden;
+  }
+  .fails::before {
+    content: "FAILED";
+    position: absolute;
+    top: 40px;
+    left: -40px;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: 280px;
+    letter-spacing: -0.06em;
+    color: rgba(255, 46, 107, 0.08);
+    line-height: 1;
+    pointer-events: none;
+    transform: rotate(-6deg);
+  }
+  .fails .label {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    color: var(--hot);
+    margin-bottom: 26px;
+    text-transform: uppercase;
+    position: relative;
+  }
+  .fails h2 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(50px, 8vw, 120px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: 30px;
+    max-width: 1300px;
+    color: var(--paper);
+    position: relative;
+  }
+  .fails h2 em { color: var(--hot); }
+  .fails h2 .strike {
+    text-decoration: line-through;
+    text-decoration-thickness: 8px;
+    text-decoration-color: var(--hot);
+    color: rgba(238,232,216,0.55);
+  }
+  .fails .lead {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.3;
+    color: var(--paper);
+    opacity: 0.88;
+    max-width: 1100px;
+    margin-bottom: 50px;
+    position: relative;
+  }
+
+  .fails-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    position: relative;
+  }
+  .fail {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 26px 24px 28px;
+    border: 4px solid var(--ink);
+    position: relative;
+  }
+  .fail.big { grid-column: span 2; background: var(--hot); color: var(--paper); border-color: var(--hot); }
+  .fail .fail-tag {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    color: var(--hot);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .fail.big .fail-tag { color: var(--paper); opacity: 0.85; }
+  .fail .fail-brand {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(26px, 3vw, 38px);
+    line-height: 0.96;
+    letter-spacing: -0.025em;
+    margin-bottom: 12px;
+  }
+  .fail.big .fail-brand { font-size: clamp(34px, 4.5vw, 56px); }
+  .fail .fail-what {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.32;
+    margin-bottom: 16px;
+  }
+  .fail .fail-quote {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 17px;
+    line-height: 1.4;
+    border-left: 3px solid currentColor;
+    padding: 4px 0 4px 12px;
+    margin-bottom: 14px;
+    opacity: 0.85;
+  }
+  .fail .fail-source {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    border-top: 1px dashed var(--ink-soft);
+    padding-top: 10px;
+  }
+  .fail.big .fail-source { color: var(--paper); opacity: 0.8; border-top-color: rgba(238,232,216,0.4); }
+
+  .fails-aside {
+    margin-top: 50px;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(22px, 2.6vw, 30px);
+    line-height: 1.4;
+    color: var(--paper);
+    max-width: 1100px;
+    border-top: 2px solid var(--hot);
+    padding-top: 22px;
+    position: relative;
+  }
+  .fails-aside strong {
+    background: var(--hot);
+    color: var(--paper);
+    padding: 0 8px;
+    font-style: normal;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+  }
+
+  .dtc-prequel {
+    margin: 50px 0 20px;
+    background: var(--paper);
+    color: var(--ink);
+    border: 4px solid var(--ink);
+    padding: 44px 40px 46px;
+    position: relative;
+  }
+  .dtc-prequel::before {
+    content: "PREQUEL";
+    position: absolute;
+    top: 26px;
+    right: 32px;
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    color: var(--ink);
+    opacity: 0.45;
+  }
+  .dtc-prequel .stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--hot);
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+  .dtc-prequel h3 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(30px, 4.6vw, 58px);
+    line-height: 0.94;
+    letter-spacing: -0.03em;
+    margin-bottom: 22px;
+    color: var(--ink);
+    max-width: 1200px;
+  }
+  .dtc-prequel h3 em {
+    color: var(--hot);
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .dtc-prequel .cohort {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(20px, 2.6vw, 30px);
+    line-height: 1.3;
+    color: var(--ink);
+    opacity: 0.85;
+    margin-bottom: 28px;
+    max-width: 1100px;
+    border-left: 4px solid var(--hot);
+    padding-left: 22px;
+  }
+  .dtc-prequel p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: clamp(17px, 2vw, 21px);
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 16px;
+    max-width: 1150px;
+  }
+  .dtc-prequel p:last-child { margin-bottom: 0; }
+  .dtc-prequel p strong {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0 6px;
+    font-weight: 700;
+  }
+  .dtc-prequel p em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .dtc-prequel .punchline {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(22px, 3vw, 36px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    background: var(--acid);
+    padding: 18px 22px;
+    margin-top: 22px;
+    display: block;
+  }
+
+  /* ============== § VIIc — THE THREE SPECIES ============== */
+  .species {
+    padding: 100px 6vw 110px;
+    background: var(--paper);
+    border-top: 1px solid var(--ink);
+  }
+  .species .label {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    color: var(--hot);
+    margin-bottom: 26px;
+    text-transform: uppercase;
+  }
+  .species h2 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(50px, 8vw, 120px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: 30px;
+    max-width: 1400px;
+  }
+  .species h2 em { color: var(--hot); }
+  .species .lead {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(26px, 3.4vw, 40px);
+    line-height: 1.28;
+    color: var(--ink);
+    max-width: 1100px;
+    margin-bottom: 50px;
+  }
+  .species .lead strong {
+    background: var(--acid);
+    padding: 0 8px;
+    font-style: normal;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 600;
+  }
+
+  .three-species {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    border: 4px solid var(--ink);
+  }
+  .species-col {
+    padding: 36px 30px 40px;
+    border-right: 4px solid var(--ink);
+    min-height: 480px;
+    position: relative;
+  }
+  .species-col:last-child { border-right: none; }
+  .species-col.centaur { background: var(--mustard); color: var(--ink); }
+  .species-col.cyborg { background: var(--acid); color: var(--ink); }
+  .species-col.auto { background: var(--ink); color: var(--paper); }
+  .species-col .glyph {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 110px;
+    line-height: 0.85;
+    margin-bottom: 8px;
+    letter-spacing: -0.03em;
+  }
+  .species-col.auto .glyph { color: var(--hot); }
+  .species-col .species-tag {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .species-col.centaur .species-tag { color: var(--mustard-deep); }
+  .species-col.cyborg .species-tag { color: var(--acid-deep); }
+  .species-col.auto .species-tag { color: var(--hot); }
+  .species-col h4 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(34px, 4vw, 50px);
+    line-height: 0.95;
+    margin-bottom: 16px;
+    letter-spacing: -0.025em;
+  }
+  .species-col .species-rule {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.35;
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid currentColor;
+  }
+  .species-col .species-detail {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .species-col .verdict {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 2px solid currentColor;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: -0.005em;
+  }
+  .species-col .verdict span {
+    display: block;
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    margin-bottom: 6px;
+    font-weight: 400;
+    opacity: 0.7;
+  }
+
+  .species-payoff {
+    margin-top: 50px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 40px 36px 44px;
+    border-left: 8px solid var(--hot);
+  }
+  .species-payoff .stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--acid);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .species-payoff h3 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 4vw, 50px);
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+    margin-bottom: 18px;
+    color: var(--paper);
+  }
+  .species-payoff h3 em { color: var(--hot); }
+  .species-payoff p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--paper);
+    max-width: 1100px;
+    margin-bottom: 14px;
+  }
+  .species-payoff p:last-child { margin-bottom: 0; }
+  .species-payoff strong {
+    background: var(--mustard);
+    color: var(--ink);
+    padding: 0 8px;
+    font-weight: 700;
+  }
+
+  /* ============== § VIIb — THE SQUEEZE ============== */
+  .squeeze {
+    padding: 100px 6vw 110px;
+    background: var(--paper-deep);
+    border-top: 8px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  .squeeze .label {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    color: var(--hot);
+    margin-bottom: 26px;
+    text-transform: uppercase;
+  }
+  .squeeze h2 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(50px, 8vw, 120px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: 30px;
+    max-width: 1300px;
+  }
+  .squeeze h2 em { color: var(--hot); }
+  .squeeze .lead {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(26px, 3.4vw, 40px);
+    line-height: 1.28;
+    color: var(--ink);
+    max-width: 1100px;
+    margin-bottom: 50px;
+  }
+
+  .pincer {
+    display: grid;
+    grid-template-columns: 1fr 80px 1fr;
+    gap: 0;
+    align-items: stretch;
+    margin: 50px 0;
+    border: 4px solid var(--ink);
+  }
+
+  /* Three-force squeeze — agencies in the middle, three vises */
+  .three-force {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    margin: 50px 0;
+    border: 4px solid var(--ink);
+  }
+  .force {
+    padding: 32px 28px 36px;
+    border-right: 4px solid var(--ink);
+    position: relative;
+  }
+  .force:last-child { border-right: none; }
+  .force.platforms { background: var(--hot); color: var(--paper); }
+  .force.clients { background: var(--mustard); color: var(--ink); }
+  .force.procurement { background: var(--ink); color: var(--paper); }
+  .force .force-stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .force.platforms .force-stamp { color: var(--paper); opacity: 0.85; }
+  .force.clients .force-stamp { color: var(--ink); opacity: 0.7; }
+  .force.procurement .force-stamp { color: var(--acid); }
+  .force h3 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(26px, 3.2vw, 40px);
+    line-height: 0.96;
+    letter-spacing: -0.025em;
+    margin-bottom: 14px;
+  }
+  .force .force-detail {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 18px;
+    line-height: 1.45;
+    margin-bottom: 14px;
+  }
+  .force .force-receipt {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.4;
+    border-left: 3px solid currentColor;
+    padding: 4px 0 4px 12px;
+    margin-bottom: 8px;
+  }
+  .force .force-num {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 44px;
+    line-height: 1;
+    margin-bottom: 4px;
+    letter-spacing: -0.02em;
+  }
+  .force .force-num-label {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 14px;
+  }
+
+  .agency-in-middle {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 24px 30px;
+    border: 4px solid var(--ink);
+    margin: 0 0 0 0;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(22px, 2.8vw, 32px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-align: center;
+    border-top: none;
+  }
+  .agency-in-middle em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--hot);
+  }
+  .pincer-side {
+    padding: 32px 30px 36px;
+    position: relative;
+  }
+  .pincer-side.top { background: var(--hot); color: var(--paper); }
+  .pincer-side.bottom { background: var(--ink); color: var(--paper); }
+  .pincer-arrow {
+    background: var(--acid);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 64px;
+    border-left: 4px solid var(--ink);
+    border-right: 4px solid var(--ink);
+  }
+  .pincer-arrow::before { content: "→ ←"; letter-spacing: -0.05em; }
+  .pincer-side .stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    margin-bottom: 14px;
+  }
+  .pincer-side.top .stamp { color: var(--paper); opacity: 0.85; }
+  .pincer-side.bottom .stamp { color: var(--acid); }
+  .pincer-side h3 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 3.4vw, 44px);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    margin-bottom: 16px;
+  }
+  .pincer-side p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 19px;
+    line-height: 1.45;
+  }
+  .pincer-side p strong {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 0 8px;
+    font-weight: 700;
+  }
+  .pincer-side.top p strong { background: var(--paper); color: var(--hot-deep); }
+
+  .compliance-block {
+    margin-top: 50px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 40px 36px 44px;
+    border-left: 8px solid var(--acid);
+  }
+  .compliance-block .stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--acid);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .compliance-block h3 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(32px, 4.5vw, 56px);
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+    margin-bottom: 18px;
+    color: var(--paper);
+  }
+  .compliance-block h3 em { color: var(--hot); }
+  .compliance-block p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--paper);
+    max-width: 1100px;
+    margin-bottom: 14px;
+  }
+  .compliance-block p:last-child { margin-bottom: 0; }
+  .compliance-block strong {
+    background: var(--hot);
+    color: var(--paper);
+    padding: 0 8px;
+    font-weight: 700;
+  }
+
+  /* ============== § VIII — THE PEAKS WARNING ============== */
+  .peaks {
+    padding: 120px 6vw 140px;
+    background: var(--hot);
+    color: var(--paper);
+    border-top: 8px solid var(--ink);
+    border-bottom: 8px solid var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  .peaks .label {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    color: var(--paper);
+    opacity: 0.85;
+    margin-bottom: 26px;
+    text-transform: uppercase;
+  }
+  .peaks .peaks-line {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(50px, 9vw, 140px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: 30px;
+    max-width: 1400px;
+  }
+  .peaks .peaks-line em {
+    background: var(--paper);
+    color: var(--hot);
+    padding: 0 16px;
+    font-style: italic;
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+  }
+  .peaks .peaks-line .acid {
+    color: var(--acid);
+  }
+  .peaks .body {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(26px, 3.4vw, 40px);
+    line-height: 1.25;
+    color: var(--paper);
+    max-width: 1200px;
+    margin-top: 40px;
+  }
+  .peaks .body strong {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0 12px;
+    font-style: normal;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+  }
+
+  /* ============== § IX — CLOSE ============== */
+  .close {
+    padding: 100px 6vw 60px;
+    background: var(--paper);
+  }
+  .close .three-stack {
+    margin: 30px 0 60px;
+    max-width: 1400px;
+  }
+  .close .three-stack div {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(48px, 8vw, 130px);
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    margin-bottom: 16px;
+  }
+  .close .three-stack .a { color: var(--ink); }
+  .close .three-stack .a em { color: var(--ink); font-family: 'Instrument Serif', serif; font-weight: 400; font-style: italic; }
+  .close .three-stack .b {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0 16px;
+    display: inline-block;
+  }
+  .close .three-stack .c {
+    color: var(--hot);
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .close .three-stack .c em { color: var(--hot); font-style: italic; }
+
+  .close-bridge {
+    margin: 60px 0 70px;
+    padding: 30px 0;
+    border-top: 4px solid var(--ink);
+    border-bottom: 4px solid var(--ink);
+  }
+  .close-bridge p {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(28px, 4vw, 50px);
+    line-height: 1.15;
+    color: var(--ink);
+    max-width: 1300px;
+  }
+  .close-bridge p em {
+    color: var(--hot);
+    font-weight: 400;
+  }
+
+  .close-headline {
+    margin-bottom: 70px;
+  }
+  .close-headline h2 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(60px, 10vw, 150px);
+    line-height: 0.86;
+    letter-spacing: -0.05em;
+    color: var(--ink);
+    max-width: 1500px;
+  }
+  .close-headline h2 .hot-bg {
+    background: var(--hot);
+    color: var(--paper);
+    padding: 0 16px;
+    display: inline-block;
+  }
+
+  .close-body .cb-lead {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.3;
+    color: var(--ink);
+    max-width: 1300px;
+    margin-bottom: 30px;
+  }
+  .close-body .cb-lead strong {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0 6px;
+    font-style: normal;
+    font-weight: 700;
+    font-family: 'Instrument Sans', sans-serif;
+  }
+  .close-body .cb-lead em { color: var(--hot); }
+
+  .rewards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin: 50px 0 60px;
+  }
+  .reward {
+    background: var(--paper);
+    border: 4px solid var(--ink);
+    padding: 36px 32px 38px;
+  }
+  .reward:nth-child(1) { background: var(--ink); color: var(--paper); }
+  .reward:nth-child(2) { background: var(--mustard); color: var(--ink); }
+  .reward:nth-child(3) { background: var(--acid); color: var(--ink); }
+  .reward:nth-child(4) { background: var(--hot); color: var(--paper); }
+
+  .reward .r-num {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 16px;
+    letter-spacing: 0.22em;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .reward:nth-child(1) .r-num { color: var(--mustard); }
+  .reward:nth-child(2) .r-num { color: var(--ink); opacity: 0.7; }
+  .reward:nth-child(3) .r-num { color: var(--ink); opacity: 0.7; }
+  .reward:nth-child(4) .r-num { color: var(--paper); }
+
+  .reward .r-tag {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+  .reward:nth-child(1) .r-tag { color: var(--paper); opacity: 0.85; }
+  .reward:nth-child(2) .r-tag { color: var(--ink); opacity: 0.7; }
+  .reward:nth-child(3) .r-tag { color: var(--ink); opacity: 0.7; }
+  .reward:nth-child(4) .r-tag { color: var(--paper); opacity: 0.85; }
+
+  .reward h4 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 0.94;
+    letter-spacing: -0.04em;
+    margin-bottom: 18px;
+  }
+  .reward:nth-child(1) h4 { color: var(--paper); }
+  .reward:nth-child(2) h4 { color: var(--ink); }
+  .reward:nth-child(3) h4 { color: var(--ink); }
+  .reward:nth-child(4) h4 { color: var(--paper); }
+
+  .reward p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .reward:nth-child(1) p { color: var(--paper); }
+  .reward:nth-child(2) p { color: var(--ink); }
+  .reward:nth-child(3) p { color: var(--ink); }
+  .reward:nth-child(4) p { color: var(--paper); }
+
+  .reward p em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .reckoning {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 60px 40px 70px;
+    margin: 50px -6vw 0;
+    border-top: 8px solid var(--hot);
+    border-bottom: 8px solid var(--hot);
+  }
+  .reckoning .reckon-stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    color: var(--mustard);
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+  .reckoning h3 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(46px, 7.5vw, 110px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: 36px;
+    color: var(--paper);
+    max-width: 1500px;
+  }
+  .reckoning h3 em {
+    color: var(--hot);
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .reckoning p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: clamp(19px, 2.4vw, 26px);
+    line-height: 1.45;
+    color: var(--paper);
+    max-width: 1400px;
+    margin-bottom: 22px;
+  }
+  .reckoning p strong {
+    background: var(--hot);
+    color: var(--paper);
+    padding: 0 6px;
+    font-weight: 700;
+  }
+  .reckoning p em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--mustard);
+  }
+  .reckoning .reckon-final {
+    font-size: clamp(22px, 3vw, 36px);
+    font-weight: 500;
+    line-height: 1.3;
+    margin-top: 30px;
+  }
+  .reckoning .reckon-final em {
+    color: var(--mustard);
+  }
+  .reckoning .reckon-final strong {
+    background: var(--mustard);
+    color: var(--ink);
+  }
+
+  .end-mark {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 4px solid var(--ink);
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    text-transform: uppercase;
+  }
+
+  /* ============== sources ============== */
+  .sources {
+    padding: 70px 6vw 100px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .sources h3 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(34px, 4.5vw, 60px);
+    line-height: 0.95;
+    margin-bottom: 30px;
+    color: var(--acid);
+    letter-spacing: -0.03em;
+  }
+  .sources ol {
+    list-style: none;
+    counter-reset: src;
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--paper);
+    max-width: 1100px;
+  }
+  .sources li {
+    counter-increment: src;
+    padding-left: 56px;
+    position: relative;
+    margin-bottom: 14px;
+  }
+  .sources li::before {
+    content: counter(src, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--hot);
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .sources em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--mustard);
+  }
+
+  /* ============== § V — THE PUSHBACK (CONSOLIDATED) ============== */
+  .ecosystem {
+    padding: 100px 6vw 110px;
+    background: var(--ink);
+    color: var(--paper);
+    border-top: 8px solid var(--mustard);
+    position: relative;
+    overflow: hidden;
+  }
+  .ecosystem::before {
+    content: "ECOSYSTEM";
+    position: absolute;
+    bottom: -40px;
+    left: -30px;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: 280px;
+    letter-spacing: -0.05em;
+    color: rgba(245,166,35,0.05);
+    line-height: 1;
+    pointer-events: none;
+    transform: rotate(-2deg);
+  }
+  .ecosystem .label {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    color: var(--mustard);
+    margin-bottom: 26px;
+    text-transform: uppercase;
+    position: relative;
+  }
+  .ecosystem h2 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(56px, 9vw, 130px);
+    line-height: 0.88;
+    letter-spacing: -0.045em;
+    margin-bottom: 36px;
+    color: var(--paper);
+    max-width: 1500px;
+    position: relative;
+  }
+  .ecosystem h2 em {
+    color: var(--mustard);
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .ecosystem h2 .hot-bg {
+    background: var(--hot);
+    color: var(--paper);
+    padding: 0 14px;
+    display: inline-block;
+    font-style: normal;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+  }
+  .ecosystem .lead {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(22px, 2.6vw, 32px);
+    line-height: 1.35;
+    color: var(--paper);
+    opacity: 0.92;
+    max-width: 1300px;
+    margin-bottom: 50px;
+    position: relative;
+  }
+  .ecosystem .lead em { color: var(--mustard); }
+
+  .four-monopolies {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin: 40px 0 50px;
+  }
+  .monopoly {
+    background: rgba(245,166,35,0.1);
+    border: 3px solid var(--mustard);
+    padding: 28px 22px 30px;
+    color: var(--paper);
+  }
+  .monopoly .name {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 3.5vw, 44px);
+    letter-spacing: -0.025em;
+    color: var(--mustard);
+    margin-bottom: 10px;
+  }
+  .monopoly .domain {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--paper);
+    opacity: 0.75;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .monopoly .stat {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(34px, 4vw, 56px);
+    line-height: 0.95;
+    color: var(--paper);
+    margin-bottom: 12px;
+  }
+  .monopoly p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--paper);
+    opacity: 0.9;
+  }
+
+  .bet-block {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 50px 44px 56px;
+    margin: 50px 0;
+    border: 4px solid var(--paper);
+  }
+  .bet-block .stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--hot);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .bet-block h3 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(32px, 5vw, 64px);
+    line-height: 0.94;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+  .bet-block h3 em {
+    color: var(--hot);
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .bet-block p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: clamp(17px, 2vw, 22px);
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 16px;
+    max-width: 1200px;
+  }
+  .bet-block p:last-child { margin-bottom: 0; }
+  .bet-block strong {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0 6px;
+    font-weight: 700;
+  }
+  .bet-block em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .ecosystem-tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 30px 0 40px;
+  }
+  .etool {
+    background: rgba(255,46,107,0.12);
+    border: 3px solid var(--hot);
+    padding: 24px 22px 26px;
+  }
+  .etool .name {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(20px, 2.4vw, 26px);
+    color: var(--paper);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+  .etool .holder {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--hot);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .etool p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--paper);
+    opacity: 0.9;
+  }
+
+  .ecosystem-summary {
+    margin-top: 50px;
+    background: var(--mustard);
+    color: var(--ink);
+    padding: 44px 40px 48px;
+    border: 4px solid var(--mustard);
+  }
+  .ecosystem-summary p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(24px, 3.4vw, 42px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    max-width: 1400px;
+  }
+  .ecosystem-summary p em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    background: var(--ink);
+    color: var(--mustard);
+    padding: 0 8px;
+  }
+
+  /* ============== § XII — THE SUBSTRATE MOVED ============== */
+  .substrate {
+    padding: 100px 6vw 120px;
+    background: var(--paper);
+    color: var(--ink);
+    border-top: 8px solid var(--hot);
+  }
+  .substrate .label {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    color: var(--hot);
+    margin-bottom: 26px;
+    text-transform: uppercase;
+  }
+  .substrate h2 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(60px, 11vw, 160px);
+    line-height: 0.85;
+    letter-spacing: -0.05em;
+    margin-bottom: 40px;
+    color: var(--ink);
+    max-width: 1500px;
+  }
+  .substrate h2 em {
+    color: var(--hot);
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .substrate h2 .hot-bg {
+    background: var(--hot);
+    color: var(--paper);
+    padding: 0 18px;
+    display: inline-block;
+    font-style: normal;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+  }
+  .substrate .lead {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(22px, 2.6vw, 32px);
+    line-height: 1.35;
+    color: var(--ink);
+    opacity: 0.92;
+    max-width: 1300px;
+    margin-bottom: 50px;
+  }
+  .substrate .lead em { color: var(--hot); }
+
+  .substrate-receipts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin: 30px 0 40px;
+  }
+  .sreceipt {
+    padding: 30px 28px 32px;
+    border: 4px solid var(--ink);
+  }
+  .sreceipt.s-paper { background: var(--paper); color: var(--ink); }
+  .sreceipt.s-ink { background: var(--ink); color: var(--paper); }
+  .sreceipt.s-mustard { background: var(--mustard); color: var(--ink); }
+  .sreceipt .s-stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--hot);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .sreceipt .s-stamp.s-acid { color: var(--acid); }
+  .sreceipt .s-stamp.s-dark { color: var(--ink); opacity: 0.7; }
+  .sreceipt .s-num {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(56px, 7vw, 88px);
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: -0.025em;
+  }
+  .sreceipt .s-num.s-mustard { color: var(--mustard); }
+  .sreceipt .s-num.s-hot { color: var(--hot); }
+  .sreceipt .s-num .vs { color: var(--hot); }
+  .sreceipt p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 19px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .sreceipt p.s-light { color: var(--paper); }
+  .sreceipt.s-ink p { color: var(--paper); }
+
+  .gucci-moment {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 36px 32px 38px;
+    margin: 40px 0;
+    border-left: 8px solid var(--hot);
+  }
+  .gucci-moment .stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--hot);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .gucci-moment p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: clamp(20px, 2.4vw, 28px);
+    line-height: 1.4;
+    color: var(--paper);
+    max-width: 1300px;
+  }
+  .gucci-moment p strong {
+    background: var(--hot);
+    color: var(--paper);
+    padding: 0 6px;
+    font-weight: 700;
+  }
+  .gucci-moment p em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--mustard);
+  }
+
+  .pivot-block {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 60px 40px 60px;
+    margin: 50px -6vw 50px;
+    border-top: 8px solid var(--hot);
+    border-bottom: 8px solid var(--hot);
+  }
+  .pivot-block .stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--hot);
+    margin-bottom: 22px;
+    text-transform: uppercase;
+  }
+  .pivot-block h3 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(40px, 6vw, 84px);
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    margin-bottom: 26px;
+    color: var(--paper);
+    max-width: 1400px;
+  }
+  .pivot-block h3 em {
+    color: var(--hot);
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .pivot-block > p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: clamp(18px, 2.2vw, 24px);
+    line-height: 1.45;
+    color: var(--paper);
+    max-width: 1300px;
+    margin-bottom: 36px;
+  }
+  .pivot-block > p strong {
+    background: var(--hot);
+    color: var(--paper);
+    padding: 0 6px;
+    font-weight: 700;
+  }
+  .pivot-block > p em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--mustard);
+  }
+
+  .pivot-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 24px;
+  }
+  .pstat {
+    background: rgba(255,46,107,0.12);
+    border: 3px solid var(--hot);
+    padding: 24px 20px 26px;
+  }
+  .pstat .pnum {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(36px, 4.5vw, 60px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--mustard);
+    margin-bottom: 8px;
+  }
+  .pstat .plabel {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--paper);
+    opacity: 0.85;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .pstat p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--paper);
+    opacity: 0.9;
+  }
+  .pstat p em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--mustard);
+  }
+
+  .ferrari-block {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 50px 40px 56px;
+    margin: 50px 0 30px;
+    border: 4px solid var(--ink);
+  }
+  .ferrari-block .stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--hot);
+    margin-bottom: 22px;
+    text-transform: uppercase;
+  }
+  .ferrari-block h3 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(36px, 5.6vw, 78px);
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    margin-bottom: 28px;
+    color: var(--ink);
+    max-width: 1400px;
+  }
+  .ferrari-block h3 em {
+    color: var(--hot);
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .ferrari-block p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: clamp(17px, 2vw, 21px);
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 1300px;
+    margin-bottom: 18px;
+  }
+  .ferrari-block p:last-child { margin-bottom: 0; }
+  .ferrari-block strong {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0 6px;
+    font-weight: 700;
+  }
+  .ferrari-block em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .substrate-summary {
+    background: var(--hot);
+    color: var(--paper);
+    padding: 44px 40px 48px;
+    margin-top: 30px;
+    border: 4px solid var(--hot);
+  }
+  .substrate-summary .stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--paper);
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+  .substrate-summary p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(24px, 3.4vw, 42px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+    max-width: 1400px;
+  }
+  .substrate-summary p em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    background: var(--paper);
+    color: var(--hot);
+    padding: 0 8px;
+  }
+
+  /* § V — THE PUSHBACK */
+  .pushback {
+    padding: 100px 6vw 120px;
+    background: var(--paper);
+    color: var(--ink);
+    border-top: 8px solid var(--ink);
+  }
+  .pushback .label {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    color: var(--hot);
+    margin-bottom: 26px;
+    text-transform: uppercase;
+  }
+  .pushback h2 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(54px, 9vw, 130px);
+    line-height: 0.88;
+    letter-spacing: -0.045em;
+    margin-bottom: 36px;
+    color: var(--ink);
+    max-width: 1500px;
+  }
+  .pushback h2 em {
+    color: var(--hot);
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .pushback > .lead {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(22px, 2.6vw, 32px);
+    line-height: 1.35;
+    color: var(--ink);
+    opacity: 0.9;
+    max-width: 1300px;
+    margin-bottom: 60px;
+  }
+  .pushback > .lead em {
+    color: var(--hot);
+    font-style: italic;
+    background: none;
+  }
+
+  .pushback-block {
+    margin-bottom: 80px;
+    padding-top: 30px;
+    border-top: 4px solid var(--ink);
+  }
+  .pushback-block:last-of-type { margin-bottom: 60px; }
+  .pushback-block.mirage-block {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 60px 40px 70px;
+    margin-left: -6vw;
+    margin-right: -6vw;
+    margin-top: 30px;
+    margin-bottom: 80px;
+    border-top: none;
+    border-bottom: 8px solid var(--hot);
+  }
+  .pushback-block.mirage-block .block-tag {
+    color: var(--acid);
+  }
+  .pushback-block.mirage-block .stamp,
+  .pushback-block.mirage-block .h-attr {
+    color: var(--paper);
+  }
+
+  .block-tag {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--ink);
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    border: 2px solid var(--ink);
+    display: inline-block;
+  }
+  .pushback-block.mirage-block .block-tag {
+    border-color: var(--acid);
+    color: var(--acid);
+  }
+
+  .mirage-headline {
+    margin-bottom: 36px;
+  }
+  .mirage-headline h3 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(44px, 7vw, 100px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    color: var(--paper);
+    max-width: 1300px;
+  }
+  .mirage-headline .acid-bg {
+    background: var(--acid);
+    color: var(--ink);
+    padding: 0 14px;
+    display: inline-block;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+  }
+
+  .block-foot {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(20px, 2.4vw, 28px);
+    line-height: 1.35;
+    color: var(--ink);
+    max-width: 1300px;
+    margin-top: 30px;
+    padding-left: 20px;
+    border-left: 4px solid var(--hot);
+  }
+  .block-foot strong {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0 6px;
+    font-style: normal;
+    font-weight: 700;
+    font-family: 'Instrument Sans', sans-serif;
+  }
+  .block-foot em {
+    color: var(--hot);
+  }
+
+  .ws-lead {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: clamp(18px, 2.2vw, 24px);
+    line-height: 1.4;
+    color: var(--ink);
+    margin-bottom: 28px;
+    max-width: 1100px;
+  }
+
+  .pushback-summary {
+    margin-top: 60px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 50px 44px 56px;
+    margin-left: -6vw;
+    margin-right: -6vw;
+    border-top: 8px solid var(--hot);
+  }
+  .pushback-summary .stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--hot);
+    margin-bottom: 22px;
+    text-transform: uppercase;
+  }
+  .pushback-summary p {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(26px, 3.6vw, 46px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--paper);
+    max-width: 1400px;
+  }
+  .pushback-summary p strong {
+    background: var(--hot);
+    color: var(--paper);
+    padding: 0 8px;
+  }
+
+  /* WARNINGS PANEL — Forrester + ANA compressed into two quotes */
+  .warning-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin: 50px 0 70px;
+  }
+  .warning-quote {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 38px 32px 40px;
+    border-left: 8px solid var(--hot);
+  }
+  .warning-quote .w-stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: var(--hot);
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+  .warning-quote q {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(26px, 3.6vw, 44px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--paper);
+    display: block;
+    margin-bottom: 22px;
+    quotes: "\201C" "\201D";
+  }
+  .warning-quote q em {
+    color: var(--hot);
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    background: none;
+  }
+  .warning-quote .w-attr {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--paper);
+    opacity: 0.92;
+    border-top: 2px solid var(--hot);
+    padding-top: 14px;
+  }
+  .warning-quote .w-attr strong {
+    background: var(--hot);
+    color: var(--paper);
+    padding: 0 4px;
+    font-style: normal;
+    font-weight: 700;
+    font-family: 'Instrument Sans', sans-serif;
+  }
+  .warning-quote .w-attr em {
+    color: var(--mustard);
+    font-style: italic;
+  }
+
+  /* ============== BILLBOARD REBUILD ============== */
+  /* Each section is one image-equivalent — billboard plus a single receipt. */
+
+  .bb {
+    padding: 110px 6vw 130px;
+    border-top: 8px solid var(--ink);
+  }
+  .bb.dark { background: var(--ink); color: var(--paper); border-top-color: var(--hot); }
+  .bb.paper { background: var(--paper); color: var(--ink); }
+  .bb.hot { background: var(--hot); color: var(--paper); border-top-color: var(--ink); }
+  .bb.acid { background: var(--acid); color: var(--ink); }
+  .bb.mustard { background: var(--mustard); color: var(--ink); }
+
+  .bb .stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    opacity: 0.85;
+  }
+  .bb.dark .stamp { color: var(--hot); opacity: 1; }
+  .bb.hot .stamp { color: var(--paper); }
+
+  .bb h2 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(64px, 11vw, 180px);
+    line-height: 0.84;
+    letter-spacing: -0.05em;
+    margin-bottom: 50px;
+    max-width: 1500px;
+  }
+  .bb h2 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--hot);
+  }
+  .bb.hot h2 em, .bb.dark h2 em { color: var(--mustard); }
+  .bb.acid h2 em, .bb.mustard h2 em { color: var(--ink); }
+
+  .bb h2 .swatch-hot { background: var(--hot); color: var(--paper); padding: 0 16px; display: inline-block; font-style: normal; font-family: 'Instrument Sans', sans-serif; font-weight: 700; }
+  .bb h2 .swatch-acid { background: var(--acid); color: var(--ink); padding: 0 16px; display: inline-block; font-style: normal; font-family: 'Instrument Sans', sans-serif; font-weight: 700; }
+  .bb h2 .swatch-mustard { background: var(--mustard); color: var(--ink); padding: 0 16px; display: inline-block; font-style: normal; font-family: 'Instrument Sans', sans-serif; font-weight: 700; }
+  .bb h2 .swatch-ink { background: var(--ink); color: var(--paper); padding: 0 16px; display: inline-block; font-style: normal; font-family: 'Instrument Sans', sans-serif; font-weight: 700; }
+
+  .bb .receipt {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(22px, 2.6vw, 30px);
+    line-height: 1.35;
+    max-width: 1200px;
+    margin-bottom: 30px;
+    border-left: 6px solid var(--hot);
+    padding-left: 22px;
+  }
+  .bb.dark .receipt { border-left-color: var(--mustard); }
+  .bb.hot .receipt { border-left-color: var(--paper); }
+  .bb .receipt strong {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0 6px;
+    font-style: normal;
+    font-weight: 700;
+    font-family: 'Instrument Sans', sans-serif;
+  }
+  .bb.dark .receipt strong { background: var(--hot); }
+  .bb.hot .receipt strong { background: var(--paper); color: var(--hot); }
+
+  /* Section II — split */
+  .split-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin: 30px 0;
+  }
+  .split-side {
+    padding: 50px 36px 56px;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .split-side.left { background: var(--ink); color: var(--paper); }
+  .split-side.right { background: var(--hot); color: var(--paper); }
+  .split-side .label-mono {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    color: var(--mustard);
+  }
+  .split-side.right .label-mono { color: var(--paper); }
+  .split-side .big {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 0.88;
+    letter-spacing: -0.04em;
+    margin-bottom: auto;
+  }
+  .split-side .small {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.4;
+    opacity: 0.92;
+    margin-top: 30px;
+  }
+
+  /* The big number billboard */
+  .big-num-bb {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: end;
+    margin: 30px 0 50px;
+  }
+  .mega-num {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(140px, 22vw, 360px);
+    line-height: 0.82;
+    letter-spacing: -0.06em;
+    color: var(--hot);
+  }
+  .bb.dark .mega-num { color: var(--mustard); }
+  .mega-num.acid-text { color: var(--acid); }
+  .mega-num-context {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(20px, 2.4vw, 28px);
+    line-height: 1.35;
+    padding-bottom: 30px;
+  }
+
+  /* Logo strip — Meta / Google / Amazon / Snap */
+  .logo-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 30px 0 40px;
+    border-top: 4px solid currentColor;
+    border-bottom: 4px solid currentColor;
+  }
+  .logo-cell {
+    padding: 40px 20px 44px;
+    text-align: center;
+    border-right: 4px solid currentColor;
+  }
+  .logo-cell:last-child { border-right: none; }
+  .bb.dark .logo-cell { background: rgba(245,166,35,0.08); }
+  .logo-cell .logo-name {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(26px, 3.2vw, 42px);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .bb.dark .logo-cell .logo-name { color: var(--mustard); }
+  .logo-cell .logo-sub {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  /* Stat strip — horizontal row of numbers */
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 30px 0 40px;
+  }
+  .stat-cell {
+    padding: 36px 22px 38px;
+    border: 4px solid currentColor;
+  }
+  .stat-cell .stat-num {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(48px, 6vw, 84px);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    margin-bottom: 12px;
+  }
+  .bb.dark .stat-cell .stat-num { color: var(--acid); }
+  .bb.paper .stat-cell .stat-num { color: var(--hot); }
+  .stat-cell .stat-label {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    opacity: 0.85;
+  }
+
+  /* Quote grid 2x2 — pushback */
+  .quote-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 30px 0 40px;
+  }
+  .qcell {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 36px 32px 38px;
+    border-left: 8px solid var(--hot);
+  }
+  .qcell.alt { background: var(--paper); color: var(--ink); border-left-color: var(--ink); }
+  .qcell .qstamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--hot);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .qcell.alt .qstamp { color: var(--hot); }
+  .qcell q {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(22px, 2.8vw, 34px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    display: block;
+    margin-bottom: 16px;
+    quotes: "\201C" "\201D";
+  }
+  .qcell q em { color: var(--hot); font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; }
+  .qcell.alt q em { color: var(--hot); }
+  .qcell .qattr {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 14px;
+    opacity: 0.85;
+    border-top: 2px solid currentColor;
+    padding-top: 12px;
+  }
+
+  /* Single quote tile — DTC */
+  .single-quote {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 50px 40px 56px;
+    margin: 30px 0;
+    border: 4px solid var(--ink);
+  }
+  .single-quote .sq-stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    color: var(--hot);
+    margin-bottom: 22px;
+    text-transform: uppercase;
+  }
+  .single-quote q {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(36px, 5.5vw, 80px);
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+    display: block;
+    margin-bottom: 24px;
+    color: var(--ink);
+    quotes: "\201C" "\201D";
+  }
+  .single-quote q em {
+    color: var(--hot);
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .single-quote .sq-attr {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--ink);
+    border-top: 3px solid var(--ink);
+    padding-top: 14px;
+  }
+
+  /* Ferrari / gravel typographic billboard */
+  .ferrari-bb {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 80px 40px 90px;
+    margin: 30px 0;
+    text-align: center;
+    border: 4px solid var(--ink);
+  }
+  .ferrari-bb .versus {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .ferrari-bb .v-side {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(48px, 8vw, 130px);
+    letter-spacing: -0.04em;
+    line-height: 0.92;
+  }
+  .ferrari-bb .v-side.left { color: var(--ink); }
+  .ferrari-bb .v-side.right { color: var(--hot); }
+  .ferrari-bb .v-arrow {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(60px, 10vw, 140px);
+    color: var(--hot);
+    line-height: 1;
+  }
+  .ferrari-bb .v-foot {
+    margin-top: 30px;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(22px, 2.8vw, 32px);
+    color: var(--ink);
+  }
+
+  /* Citations panel — Wikipedia / Reddit / etc */
+  .cite-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 30px 0 30px;
+  }
+  .cite-tile {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 28px 22px 30px;
+    border: 3px solid var(--ink);
+  }
+  .cite-tile .ct-engine {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--hot);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .cite-tile .ct-source {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(20px, 2.4vw, 28px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .cite-tile .ct-source em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--hot);
+  }
+
+  /* Close — three vertical billboards */
+  .close-stack {
+    margin: 30px 0;
+  }
+  .close-line {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(72px, 13vw, 200px);
+    line-height: 0.86;
+    letter-spacing: -0.05em;
+    padding: 30px 0;
+    border-bottom: 4px solid currentColor;
+  }
+  .close-line:first-child { border-top: 4px solid currentColor; }
+  .close-line.dies { color: var(--hot); }
+  .close-line.wins { color: var(--ink); }
+  .close-line.matters {
+    background: var(--ink);
+    color: var(--mustard);
+    padding-left: 24px;
+    padding-right: 24px;
+    margin-left: -6vw;
+    margin-right: -6vw;
+    padding-top: 50px;
+    padding-bottom: 50px;
+    border-bottom: none;
+  }
+  .toner-bookend {
+    margin-top: 60px;
+    padding: 40px 0;
+    border-top: 4px solid var(--ink);
+    border-bottom: 4px solid var(--ink);
+  }
+  .toner-bookend p {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(28px, 4vw, 50px);
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 18px;
+    max-width: 1300px;
+  }
+  .toner-bookend p:last-child { margin-bottom: 0; }
+  .toner-bookend p strong {
+    background: var(--hot);
+    color: var(--paper);
+    padding: 0 6px;
+    font-style: normal;
+    font-weight: 700;
+    font-family: 'Instrument Sans', sans-serif;
+  }
+  .toner-bookend p em {
+    color: var(--hot);
+  }
+  .closer-line {
+    margin-top: 60px;
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(40px, 6vw, 84px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    max-width: 1500px;
+  }
+  .closer-line em {
+    color: var(--hot);
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  /* Coda — final bookend after close-stack */
+  .coda {
+    margin-top: 70px;
+    padding: 50px 0 30px;
+    border-top: 4px solid var(--ink);
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(40px, 6.5vw, 96px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    max-width: 1500px;
+  }
+  .coda em {
+    color: var(--hot);
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  /* Diagnostic strip — §06 broken system */
+  .diag-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 30px 0 30px;
+    border-top: 4px solid var(--ink);
+    border-bottom: 4px solid var(--ink);
+  }
+  .diag-cell {
+    padding: 32px 22px 36px;
+    border-right: 4px solid var(--ink);
+  }
+  .diag-cell:last-child { border-right: none; }
+  .diag-cell .d-stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--hot);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .diag-cell .d-line {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(20px, 2.4vw, 28px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .diag-cell .d-line em {
+    color: var(--hot);
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  /* Three-audience tile — §08 */
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 30px 0 30px;
+  }
+  .a-tile {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 44px 28px 48px;
+    border: 4px solid var(--ink);
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .a-tile.dark { background: var(--ink); color: var(--paper); border-color: var(--hot); }
+  .a-tile .a-stamp {
+    font-family: 'Departure Mono', 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    color: var(--hot);
+    margin-bottom: 22px;
+    text-transform: uppercase;
+  }
+  .a-tile .a-name {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(48px, 6vw, 84px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: 22px;
+  }
+  .a-tile.dark .a-name { color: var(--mustard); }
+  .a-tile .a-line {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(17px, 1.8vw, 21px);
+    line-height: 1.4;
+  }
+  .a-tile .a-line strong {
+    background: var(--hot);
+    color: var(--paper);
+    padding: 0 4px;
+    font-style: normal;
+    font-weight: 700;
+    font-family: 'Instrument Sans', sans-serif;
+  }
+
+  /* Corrosion lead — §08 */
+  .corrosion-lead {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 36px 32px 38px;
+    margin: 30px 0;
+    border-left: 8px solid var(--hot);
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 3.6vw, 46px);
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+  }
+  .corrosion-lead em {
+    color: var(--hot);
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .corrosion-lead strong {
+    background: var(--mustard);
+    color: var(--ink);
+    padding: 0 6px;
+    font-weight: 700;
+    font-family: 'Instrument Sans', sans-serif;
+  }
+
+  /* ============== responsive ============== */
+  @media (max-width: 900px) {
+    body { font-size: 18px; }
+    .cover-collision, .picture-pair, .versus, .filter-stack, .gut-punch-grid, .jobs-stack, .verdict-row, .fails-grid, .three-species, .three-force, .forrester-receipts, .ws-quotes, .selloff-bar .selloff-grid, .collapse-grid, .shelf-receipts, .citation-block .cite-grid, .governance-block .gov-stats, .mirage-receipts, .four-monopolies, .ecosystem-tools, .substrate-receipts, .pivot-stats, .rewards, .warning-panel, .split-2, .big-num-bb, .logo-strip, .stat-strip, .quote-grid, .cite-strip, .ferrari-bb .versus, .audience-grid, .diag-strip {
+      grid-template-columns: 1fr;
+    }
+    .ferrari-bb .v-arrow { padding: 8px 0; }
+    .logo-cell { border-right: none; border-bottom: 4px solid currentColor; }
+    .logo-cell:last-child { border-bottom: none; }
+    .diag-cell { border-right: none; border-bottom: 4px solid var(--ink); }
+    .diag-cell:last-child { border-bottom: none; }
+    .bb { padding: 70px 5vw 80px; }
+    .mirage::before { font-size: 180px; }
+    .ecosystem::before { font-size: 160px; }
+    .ws-quote.featured { grid-column: span 1; }
+    .pushback-block.mirage-block { padding: 36px 22px 44px; }
+    .pivot-block { padding: 40px 22px; }
+    .ferrari-block { padding: 36px 22px 44px; }
+    .reckoning { padding: 44px 22px 50px; }
+    .doom-loop .loop-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .doom-loop .loop-arrow {
+      padding: 8px 0;
+      font-size: 36px;
+    }
+    .doom-loop .loop-arrow::before { content: "↓"; }
+    .shelf::before { font-size: 160px; }
+    .fail.big { grid-column: span 1; }
+    .force { border-right: none; border-bottom: 4px solid var(--ink); }
+    .force:last-child { border-bottom: none; }
+    .pincer { grid-template-columns: 1fr; }
+    .pincer-arrow {
+      border-left: none; border-right: none;
+      border-top: 4px solid var(--ink); border-bottom: 4px solid var(--ink);
+      padding: 12px 0;
+      font-size: 40px;
+    }
+    .pincer-arrow::before { content: "↑ ↓"; }
+    .versus-side.imas { border-right: none; border-bottom: 4px solid var(--ink); }
+    .filter-card, .jobs-col, .species-col { border-right: none; border-bottom: 4px solid var(--ink); }
+    .filter-card:last-child, .jobs-col:last-child, .species-col:last-child { border-bottom: none; }
+    .verdict-text-block { border-right: none; border-bottom: 4px solid var(--acid); }
+    .gp:nth-child(n) { transform: none; }
+    .strawberry::before { font-size: 160px; }
+    .fails::before { font-size: 160px; }
+    .diag::before { font-size: 400px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============== COVER ============== -->
+<section class="cover">
+  <div class="cover-meta">
+    <span>A memo about what comes next — for the brands, the agencies, and the people thinking about commerce in 2026</span>
+    <span class="lab">Issue 01 — May 2026</span>
+    <span>v11 — NEW WORLD</span>
+  </div>
+
+  <h1 class="cover-question">
+    A new world<br>
+    is being <span class="what">written.</span><br>
+    The agencies built<br>
+    infrastructure for the <span class="swatch">old</span><br>
+    <em style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;">one.</em>
+  </h1>
+
+  <div class="cover-collision">
+    <div class="cover-tile peak">
+      <div class="tile-tag">↑ WHAT THE AGENCIES BOUGHT</div>
+      <h2>Walled-garden optimisation infrastructure.</h2>
+      <div class="big-number">~$2bn</div>
+      <p class="tile-foot">Holding-company AI investment, calibrated to extract performance from auction systems owned by Meta, Google, Amazon, Snap. Publicis CoreAI €1bn. WPP Open + Google. Omnicom Omni AI. <em>Built for the room the customer was in.</em></p>
+    </div>
+    <div class="cover-tile valley">
+      <div class="tile-tag">↓ WHAT THE CONSUMER DID</div>
+      <h2>Started asking machines instead.</h2>
+      <div class="big-number">2bn / day</div>
+      <p class="tile-foot">ChatGPT queries per day, mid-2025. AI Overviews on 55% of Google searches. AI-referred sessions up <strong>+527%</strong> YoY. <em>The customer left the room. The agency AI cannot follow.</em></p>
+    </div>
+  </div>
+
+  <p class="cover-deck">
+    This is a memo about a substrate shift — from the platform-mediated commercial layer the agencies built for, to an LLM-mediated layer the agencies cannot yet operate in. The machine in the middle is jagged. The world it mediates is jagged. <strong>The unfashionable virtues — strategy, consistency, things humans actually talk about — are what the new substrate happens to amplify.</strong>
+  </p>
+</section>
+
+<!-- ============== § I — TONER FRAME ============== -->
+<section class="bb dark">
+  <div class="stamp">§ 01 — The diagnostic concept everything else depends on</div>
+  <h2>The agencies bought <span class="swatch-mustard">construction equipment</span><br>for what is mostly <em>gym work.</em></h2>
+  <div class="split-2">
+    <div class="split-side left">
+      <div class="label-mono">↘ Construction site</div>
+      <div class="big">Machines magnify human output. Faster. Cheaper. More.</div>
+      <div class="small">Banner variants. Translation. Asset resizing. Bid optimisation. <em>The machine is brilliant here.</em></div>
+    </div>
+    <div class="split-side right">
+      <div class="label-mono">↘ Gym</div>
+      <div class="big">The point is the human capability. Outsource the reps; defeat the exercise.</div>
+      <div class="small">Strategy. Brand stewardship. Cultural reading. Knowing when an idea is regression to the mean. <em>Most agency work.</em></div>
+    </div>
+  </div>
+  <p class="receipt">
+    <strong>Helen Toner</strong> · Georgetown CSET · <em>NYT</em>, Feb 2 2026: <em>"On a construction site, machines magnify what humans can do. We go to a gym to increase our own capabilities."</em>
+  </p>
+</section>
+
+<!-- ============== § III — THE NUMBER ============== -->
+<section class="bb mustard">
+  <div class="stamp">§ 02 — One academic finding. The only one that matters here.</div>
+  <h2>The same AI is <em>brilliant</em> on some work and <span class="swatch-hot">broken</span> on others.<br>The line between is invisible.</h2>
+  <div class="big-num-bb">
+    <div class="mega-num">+25% / −19%</div>
+    <div class="mega-num-context"><strong>HBS · Org Science · Dell'Acqua, Mollick et al · March 2026.</strong> Field experiment with 758 BCG consultants, three offices. AI inside its competence: <em>+25.1% productivity, +40% quality.</em> AI outside its competence: <em>−19% accuracy.</em> Same tool. Same humans. The dashboard didn't flag the difference.</div>
+  </div>
+</section>
+
+<!-- ============== § IV — $2BN INTO WALLED GARDENS ============== -->
+<section class="bb dark">
+  <div class="stamp">§ 03 — The bet, sized. The room it was placed inside.</div>
+  <h2>$2bn of agency AI was built<br>to win inside a room <em>four companies own.</em></h2>
+  <div class="big-num-bb">
+    <div class="mega-num">$2BN</div>
+    <div class="mega-num-context">Annual AI investment from the major holding companies. <strong>Publicis CoreAI €1bn.</strong> <strong>WPP £300m + Google partnership.</strong> <strong>Omnicom Omni AI all-employee, $900m–$1.5bn cost cuts.</strong> Every dollar calibrated to extract performance from auction systems the agencies do not own and cannot audit.</div>
+  </div>
+  <div class="logo-strip">
+    <div class="logo-cell">
+      <div class="logo-name">META</div>
+      <div class="logo-sub">Andromeda · Advantage+</div>
+    </div>
+    <div class="logo-cell">
+      <div class="logo-name">GOOGLE</div>
+      <div class="logo-sub">PMax · AI Max</div>
+    </div>
+    <div class="logo-cell">
+      <div class="logo-name">AMAZON</div>
+      <div class="logo-sub">DSP · Sponsored</div>
+    </div>
+    <div class="logo-cell">
+      <div class="logo-name">SNAP/TIKTOK</div>
+      <div class="logo-sub">Closed auction</div>
+    </div>
+  </div>
+  <p class="receipt">
+    Roughly <strong>$550bn of combined ad revenue</strong> sits inside this room. The bet, in one sentence: <em>the walled gardens will continue to be where the customer is.</em>
+  </p>
+</section>
+
+<!-- ============== § V — THE PUSHBACK ============== -->
+<section class="bb paper">
+  <div class="stamp">§ 04 — Four voices. One diagnosis.</div>
+  <h2>The CMOs, the analysts, the ANA, and Wall Street<br>are saying the <em>same thing.</em><br><span class="swatch-hot">The agencies are not listening.</span></h2>
+  <div class="quote-grid">
+    <div class="qcell">
+      <div class="qstamp">↗ FORRESTER · OCT 2025 · UNNAMED HOLDING-CO CEO</div>
+      <q>By 2028, we'll <em>double profits</em> and halve the people.</q>
+      <div class="qattr">Cited by Jay Pattisall. Forrester forecast: <strong>15% of agency jobs eliminated in 2026.</strong> 15% of AI decision-makers report any EBITDA lift.</div>
+    </div>
+    <div class="qcell">
+      <div class="qstamp">↗ BOB LIODICE · CEO ANA · ADWEEK · APR 2026</div>
+      <q>So much opportunity from AI — but it comes with… <em>issues.</em> We don't spend much time talking about that.</q>
+      <div class="qattr">ANA represents <strong>$400bn in marketing spend</strong>. 2026 Word of the Year, two words: <em>authenticity + agentic AI</em>.</div>
+    </div>
+    <div class="qcell alt">
+      <div class="qstamp">↗ BILL HOBBIB · CMO DEMANDSCIENCE · DEC 2025</div>
+      <q>Marketers see dashboards <em>glow green</em>, lead goals exceeded — yet "qualified" leads convert at a low rate.</q>
+      <div class="qattr">Survey of 750 senior marketing leaders. <strong>Two-thirds say their dashboards show success that fails to translate into revenue.</strong></div>
+    </div>
+    <div class="qcell alt">
+      <div class="qstamp">↗ ARTHUR SADOUN · CEO PUBLICIS · FT · APR 2026</div>
+      <q>More disruption in 12 months than in <em>12 years.</em></q>
+      <div class="qattr">3 Feb 2026: <strong>Omnicom −11%, WPP −10%, Publicis −9%, Havas −7%</strong> in a single day. Barclays: top "AI losers" in European media.</div>
+    </div>
+  </div>
+  <div class="stat-strip">
+    <div class="stat-cell">
+      <div class="stat-num">87%</div>
+      <div class="stat-label">↘ Of orgs report unreliable or inflated marketing intent signals</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">7%/31%</div>
+      <div class="stat-label">↘ Of consumers say visible AI marketing increases / decreases brand trust</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">56%</div>
+      <div class="stat-label">↘ Of B2B buyers cite generic content as a reason to disengage</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">2/3</div>
+      <div class="stat-label">↘ Of UK media spend now bypasses agencies, going direct to platforms (FT)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== § VI — THE SUBSTRATE MOVED ============== -->
+<section class="bb dark">
+  <div class="stamp">§ 05 — The room moved while the agencies were tooling for it</div>
+  <h2>The agencies built a Ferrari.<br><span class="swatch-hot">The road is gravel now.</span></h2>
+  <div class="stat-strip">
+    <div class="stat-cell" style="background: rgba(245,166,35,0.08); border-color: var(--mustard);">
+      <div class="stat-num" style="color: var(--mustard);">2bn</div>
+      <div class="stat-label" style="color: var(--paper);">↗ ChatGPT queries / day, mid-2025</div>
+    </div>
+    <div class="stat-cell" style="background: rgba(245,166,35,0.08); border-color: var(--mustard);">
+      <div class="stat-num" style="color: var(--mustard);">55%</div>
+      <div class="stat-label" style="color: var(--paper);">↗ Of Google searches show AI Overviews</div>
+    </div>
+    <div class="stat-cell" style="background: rgba(245,166,35,0.08); border-color: var(--mustard);">
+      <div class="stat-num" style="color: var(--mustard);">+527%</div>
+      <div class="stat-label" style="color: var(--paper);">↗ AI-referred sessions YoY (Adobe)</div>
+    </div>
+    <div class="stat-cell" style="background: rgba(245,166,35,0.08); border-color: var(--mustard);">
+      <div class="stat-num" style="color: var(--mustard);">−25%</div>
+      <div class="stat-label" style="color: var(--paper);">↘ Traditional search by 2026 (Gartner)</div>
+    </div>
+  </div>
+  <p class="receipt">
+    The LLM substrate has no auction. No targeting parameter. No impression metric. No retargeting pixel. No advertising slot for sale, in any reliable form, on Claude or ChatGPT or Perplexity or Gemini. <strong>The brand is not a customer of the LLM. The brand is content the LLM might cite.</strong>
+  </p>
+  <div class="cite-strip">
+    <div class="cite-tile">
+      <div class="ct-engine">↘ ChatGPT · Top citations</div>
+      <div class="ct-source"><em>47.9%</em> Wikipedia · <em>11.3%</em> Reddit · <em>6.8%</em> Forbes</div>
+    </div>
+    <div class="cite-tile">
+      <div class="ct-engine">↘ Google AI Overviews · Top citations</div>
+      <div class="ct-source"><em>21%</em> Reddit · <em>18.8%</em> YouTube · <em>14.3%</em> Quora</div>
+    </div>
+    <div class="cite-tile">
+      <div class="ct-engine">↘ Perplexity · Top citations</div>
+      <div class="ct-source"><em>46.7%</em> Reddit (above all others)</div>
+    </div>
+  </div>
+  <p class="receipt">
+    The new gatekeepers are <strong>Wikipedia, Reddit, YouTube, Quora</strong>. The surfaces the industry has spent 30 years treating as adjacent to the real work.
+  </p>
+</section>
+
+<!-- ============== § VIb — THE BROKEN SYSTEM PIVOT ============== -->
+<section class="bb paper">
+  <div class="stamp">§ 06 — The system was already broken. The new customer journey is forcing the question back.</div>
+  <h2>For fifteen years the question was: <em>how do we acquire customers cheaper.</em><br>The new customer journey is asking: <span class="swatch-hot">what does this brand stand for,</span> and what does the world have <em>proof</em> of?</h2>
+
+  <div class="diag-strip">
+    <div class="diag-cell">
+      <div class="d-stamp">↘ THE OLD QUESTION · ANSWER 01</div>
+      <div class="d-line">Performance marketing optimisation. <em>Dashboards say success; the customers don't come back.</em></div>
+    </div>
+    <div class="diag-cell">
+      <div class="d-stamp">↘ THE OLD QUESTION · ANSWER 02</div>
+      <div class="d-line">Channel arbitrage on cheap social CAC. <em>Until everyone copied it. The cohort died.</em></div>
+    </div>
+    <div class="diag-cell">
+      <div class="d-stamp">↘ THE OLD QUESTION · ANSWER 03</div>
+      <div class="d-line">AI marketing efficiency at scale. <em>Same trade. Same trap. The slop is corroding the brand experience.</em></div>
+    </div>
+  </div>
+
+  <div class="single-quote">
+    <div class="sq-stamp">↘ THE INDUSTRY CONFESSING · DOLLAR SHAVE CLUB CEO · CITED IN THE ECONOMIST · APR 2026</div>
+    <q>We lost our <em>edge</em>. We lost our <em>vibe.</em></q>
+    <div class="sq-attr">Read it as one CEO speaking. Then read it as <strong>fifteen years of an industry speaking.</strong> Unilever bought DSC for $1bn in 2016 and sold it to PE in 2023 at a fraction. Casper went private at <strong>−70%</strong>. Glossier reportedly seeking a buyer. <strong>Allbirds renamed itself NewBird AI on April 15 2026 and pivoted to AI infrastructure.</strong> Customer acquisition costs rose <strong>40–60%</strong> between 2023 and 2025 (Daniel Corsten, IE Business School). Each failure was diagnosed as a brand losing its edge. None of them were the diagnosis. <em>The diagnosis is that the question itself was wrong.</em></div>
+  </div>
+
+  <p class="receipt">
+    The new customer journey — LLM-mediated discovery, agent-mediated transaction, machine-readable everything — is asking the question the industry stopped asking somewhere around 2010. <strong>What does this brand stand for? What does the world have proof of?</strong> Those are not questions a machine can answer. <em>They are the questions the next section is for.</em>
+  </p>
+</section>
+
+<!-- ============== § VII — STRATEGY IS HUMAN WORK ============== -->
+<section class="bb mustard">
+  <div class="stamp">§ 07 — Why strategy wins. And why the machine cannot do it.</div>
+  <h2>You cannot operate this room<br>without a brand strategy <em>humans prove through action.</em><br><span class="swatch-hot">The machine cannot generate that proof.</span><br>It can only amplify it.</h2>
+
+  <div class="corrosion-lead">
+    AI content has commoditised. <em>The slop is corroding the brand experience the LLMs now read.</em> The cost of producing AI marketing has fallen to zero. <strong>So has its differentiation value.</strong> Same models. Same outputs. Same brand. <em>The LLMs are reading the average and serving it back as the answer.</em>
+  </div>
+
+  <div class="audience-grid">
+    <div class="a-tile dark">
+      <div class="a-stamp">↘ AUDIENCE 01</div>
+      <div class="a-name">LLM</div>
+      <div class="a-line">Retrieves you from Wikipedia, Reddit, news, brand-owned content. <strong>Reads what humans say about you.</strong> Slop is anti-signal.</div>
+    </div>
+    <div class="a-tile">
+      <div class="a-stamp">↘ AUDIENCE 02</div>
+      <div class="a-name">AGENT</div>
+      <div class="a-line">Acts on behalf of the consumer. Books, buys, recommends. <strong>Parses your positioning into machine-legible criteria.</strong> Inconsistency disqualifies you.</div>
+    </div>
+    <div class="a-tile dark">
+      <div class="a-stamp">↘ AUDIENCE 03</div>
+      <div class="a-name">CONSUMER</div>
+      <div class="a-line">Uses both. Sees the LLM's answer. Trusts or distrusts. <strong>Will discount any brand that feels machine-made.</strong></div>
+    </div>
+  </div>
+
+  <p class="receipt">
+    Three audiences. None tolerate slop. All three reward the same thing: <strong>differentiated positioning, repeated consistently, proven through action that humans then talk about.</strong> The conversation becomes training data. The training data becomes what the LLM retrieves. <em>This is human work. The machine cannot generate the proof. It can only amplify what is already true.</em>
+  </p>
+</section>
+
+<!-- ============== § IX — CLOSE ============== -->
+<section class="bb paper" style="border-top: 8px solid var(--hot);">
+  <div class="stamp">§ End — What the new substrate happens to amplify</div>
+
+  <div class="close-stack">
+    <div class="close-line dies">AI slop dies.</div>
+    <div class="close-line wins">Strategy wins.</div>
+    <div class="close-line matters">Humans matter.</div>
+  </div>
+
+  <p class="coda">
+    In a <em>jagged</em> world,<br>only humans can <em>map the terrain.</em>
+  </p>
+
+  <div class="end-mark">
+    <span>END · A MEMO ABOUT WHAT COMES NEXT · MAY 2026</span>
+    <span>v12 · BILLBOARD</span>
+  </div>
+</section>
+
+<!-- ============== SOURCES ============== -->
+<section class="sources">
+  <h3>Notes &amp; sources</h3>
+  <ol>
+    <li><strong>Helen Toner</strong> — Interim Executive Director, Georgetown Center for Security and Emerging Technology (CSET); former OpenAI board member. The gym/construction-site metaphor for when to use AI was given by Toner in <em>The New York Times</em> on February 2, 2026, and elaborated on her own LinkedIn and Substack ("Rising Tide"). Source for the diagnostic frame in §01 and the close: <em>"On a construction site, machines are essential for magnifying what humans can do. But we go to a gym to increase our own capabilities."</em> Used here as the load-bearing distinction between execution work (construction) and judgment work (gym) — the property the entire piece is built around.</li>
+    <li>The Economist — <em>"From Allbirds to Glossier, millennial brands have lost their mojo,"</em> April 21, 2026. Source for: Allbirds rebrand to NewBird AI on April 15, 2026; Casper taken private at −70% of value; Glossier reportedly seeking buyer; Unilever sale of Dollar Shave Club majority stake to PE in 2023; Daniel Corsten (IE Business School) on customer acquisition costs rising 40–60% between 2023 and 2025; Rhode (Hailey Bieber) sale to e.l.f. for as much as $1bn; Camille Moore on incumbents copying the DTC playbook.</li>
+    <li>2026 performance marketing data — synthesis of multiple 2026 surveys reporting that 87% of organisations describe their marketing investment signals as unreliable or inflated; 56% of B2B buyers cite generic content as a reason to disengage; 54% of marketing decision-makers say AI-generated content is hurting brand distinction. Sources include IAB <em>The AI Gap Widens</em> (2026), DemandScience <em>2026 State of Performance Marketing Report</em> (cited above), Basis Technologies coverage of "AI slop" optimisation contamination, and Marketing Dive marketing predictions for 2026.</li>
+    <li>Consumer AI trust data 2026 — only 7% of consumers say visible AI marketing increases brand trust; 31% say it actively decreases trust; 63% say AI makes them value human-made things more. Aggregated from 2026 consumer-attitude surveys covered by eMarketer (<em>Shoppers Aren't Impressed by AI-Generated Marketing</em>), Razorfish (<em>Five Consumer Trends Rewriting the Brand Playbook 2026</em>), and Adweek/DoubleVerify AI advertising trends reporting.</li>
+    <li>DemandScience — <em>2026 State of Performance Marketing Report: Exposing the Marketing Data Mirage.</em> December 2025. Survey of 750 senior marketing leaders at $100m–$5bn+ organisations across tech, financial services, manufacturing, healthcare, professional services, conducted by independent research firm TrendCandy. Source for: two-thirds of leaders saying dashboards show success that fails to translate to revenue; AI-generated content findings; 30% budget waste figure for organisations with frequently misleading metrics. Bill Hobbib (CMO DemandScience) named as quoted source.</li>
+    <li>Averi / Digital Applied — <em>State of AI in Marketing 2026.</em> March 2026. Source for: only 19% of content marketing teams track AI-specific KPIs; 94% of marketers using AI; 88% using daily; 81% having no measurement framework for AI output quality.</li>
+    <li>Supermetrics — <em>2026 Marketing Data Report.</em> Survey of 435 marketing professionals across US, UK, Germany, Australia, Singapore, October–December 2025. Source for: 80% feeling pressure to adopt AI; only 6% having fully embedded AI; 40% struggling to prove ROI; 52% not owning their data strategy.</li>
+    <li>The CMO Survey (Christine Moorman, Duke Fuqua) — early 2026 wave. Source for: customer retention overtaking acquisition as the top CMO priority for the first time in the survey's history; "notable reversal of the historical pattern in which acquisition and brand investment tended to lead"; sharpest decline in marketer optimism since the pandemic.</li>
+    <li>CMSWire — <em>The CMO Survival Guide for 2026: Budget Pressure, AI Accountability, and the Metrics That Matter.</em> April 2026. Source for the practitioner quote: "Boards want double-digit cost cuts in 12 to 24 months… so the project sponsor can look like they've failed on AI even when metrics like churn or NPS are improving." Also the framing: "CMOs are being asked to defend AI spending while simultaneously proving that AI improves the customer experience rather than degrading it."</li>
+    <li>Spencer Stuart — 2025 CMO Tenure Study. Source for CMO tenure at S&amp;P 500 firms falling to 4.1 years (lowest in more than a decade); 62% of departing CMOs moving to equal or larger roles. Cited via CMSWire.</li>
+    <li>Gartner — finding cited by CMSWire that marketing budgets flatlined at 7.7% of revenue heading into 2026.</li>
+    <li>ChartMogul / Kyle Poyar — <em>The SaaS Retention Report: The AI Churn Wave.</em> March 2026. Analysis of approximately 2,700 B2B SaaS, 600 B2C SaaS, and 200 AI-native companies. Source for: AI-native products under $50/month seeing 23% gross revenue retention vs B2B/B2C SaaS at 43–45% — 20 points worse. Cassie Young (Primary Venture Partners) coining "gross retention apocalypse."</li>
+    <li>Bob Liodice (CEO, ANA) — interview with Adweek, April 2026. Source for: "There is so much incredible opportunity from AI… but it also comes with… issues. We don't spend as much time talking about that in our industry." Liodice steps down at end of 2026 after 30 years; ANA represents 20,000+ brands and roughly $400 billion in marketing spend.</li>
+    <li>ANA 2026 Marketing Word of the Year — announced December 2025: for the first time, two words selected, "authenticity" and "agentic AI."</li>
+    <li>Ad Age — March 2026 reporting on agency AI tooling. Source for the framing used in §06: "Clients looking for unbiased AI solutions from holding companies may be in for a rude awakening."</li>
+    <li>Colleen Kirk (NYIT) — research published in <em>Journal of Business Research</em>, 2025. Source for the "AI-authorship effect" and the "moral disgust" finding when consumers believe emotional marketing is AI-written.</li>
+    <li>Woodside Capital Partners — <em>The Next Ad War Is Being Fought Inside LLMs.</em> April 2026. Coverage of Profound's Zero Click SF 2026 conference; the framing of LLMs as "the new shelf"; the data point that 12% of S&amp;P 500 companies are already on Profound; Parag Agrawal's projection that agents will explode web usage by 1,000x or more.</li>
+    <li>Profound (James Cadwallader, founder/CEO) — Zero Click SF 2026 conference, April 2026. Source for AEO category framing and S&amp;P 500 adoption figure.</li>
+    <li>Gartner — forecast that traditional search volume will drop 25% by 2026 as AI answer engines grow.</li>
+    <li>Frase / Amsive / HubSpot AEO research — published Jan–April 2026. Source for ChatGPT 2 billion queries/day, 883 million monthly users; Google AI Overviews appearing in 55% of all Google searches; AI-referred sessions to websites growing 527% YoY through mid-2025; HubSpot's own data showing AEO conversion at 3x organic; insurance site converting at 3.76% from LLM traffic vs 1.19% from organic; ecommerce at 5.53% vs 3.7%.</li>
+    <li>Amsive / Profound research — citation source breakdown across LLMs: ChatGPT cites Wikipedia 47.9%, Reddit 11.3%, Forbes 6.8%; Google AI Overviews from Reddit 21%, YouTube 18.8%, Quora 14.3%; Perplexity 46.7% Reddit-dominant. The user-generated-content layer as the new gatekeeper.</li>
+    <li>PitchBook (cited via Woodside) — AI-in-advertising acquisitions in 2025 totalled ~$13bn (+61% vs 2024); ~$20bn of VC funding (+57% vs 2024).</li>
+    <li>Dell'Acqua, McFowland III, Mollick, Lifshitz-Assaf, Kellogg, Rajendran, Krayer, Candelon, Lakhani — <em>Navigating the Jagged Technological Frontier.</em> Organization Science, March 2026 (HBS Working Paper, Sept. 2023). Source for the +25.1% inside-frontier and −19% outside-frontier figures, the persuasion-bombing finding, and the original Centaur / Cyborg taxonomy.</li>
+    <li>Randazzo, Lifshitz-Assaf, Kellogg, Dell'Acqua, Mollick, Candelon, Lakhani — <em>Cyborgs, Centaurs and Self-Automators: The Three Modes of Human–GenAI Knowledge Work.</em> SSRN working paper, December 2025. Source for the Self-Automator category and the upskilling-vs-newskilling-vs-neither finding from a study of 200+ BCG consultants.</li>
+    <li>Karpathy, A. — post on X, 25 July 2024, popularising <em>Jagged Intelligence.</em> The verifiability filters in §V draw from his subsequent essays and talks.</li>
+    <li>Mollick, E. — <em>I, Cyborg: Using Co-Intelligence.</em> One Useful Thing, March 2024 (and subsequent posts on Centaurs, Cyborgs, and the Jagged Frontier).</li>
+    <li>WPP plc — <em>FY2025 results, Form 6-K SEC filing, and Elevate28 strategic plan.</em> Announced 26 February 2026. Source for headcount fall (108,044 → 98,655), £300m annual AI investment in WPP Open, 76,000 monthly active users (90% of client-facing staff), £500m savings target by 2028, three-phase plan, FTSE 100 exit December 2025. Reported by VideoWeek, Futureweek, The British Eye, The Drum.</li>
+    <li>WPP / Google — <em>Strategic AI partnership announcement</em>, October 2025. Source confirming WPP's £300m annual AI investment continues into 2025 and beyond.</li>
+    <li>Digiday — <em>WPP Media launches its "Manhattan project" tech solution into a crowded AI market.</em> June 2025. Source confirming £300m (~$403m) AI investment, scale of build effort.</li>
+    <li>The Drum — <em>Is WPP living proof that Big Tech's multi-billion bet on AI will pay off?</em> February 2025. Source for "3,500 people working on WPP Open, platform updated 30 times a day, more like a tech company than a traditional agency."</li>
+    <li>Publicis Groupe — <em>FY2025 results press release</em>, 3 February 2026 and <em>CoreAI launch</em>, 25 January 2024. Source for €1bn total committed CoreAI spend, €900m M&amp;A budget for 2026, 2.3 billion consumer profiles in CoreAI database. Reported by AI Certs News, Campaign Asia, Marketing Dive, Digiday, LBBOnline.</li>
+    <li>Omnicom Group — <em>Q4 2025 and Q1 2026 earnings calls; Form 8-K filings; restructure announcement following IPG acquisition</em>, 1 December 2025. Source for Omni AI deployment to all client-facing employees end 2025, agentic-AI rollout in Q1 2026, $900m cost synergy target for 2026, $1.5bn target by mid-2028, 4,000 redundancies, retirement of DDB/FCB/MullenLowe brands, R/GA exit. Reported by Storyboard18, Campaign, Infotech Lead, HR Grapevine USA.</li>
+    <li>Futureweek — <em>WPP Chief Exec Leaves Amid Industry AI Pressure.</em> September 2025. Source for the Mark Read departure and the immediate context of the Elevate28 plan.</li>
+    <li>UK advertising workforce data — cited in AI Certs News, February 2026, on the largest annual exodus of UK ad-sector staff on record, particularly among younger workers.</li>
+    <li>Fishbowl (advertising bowl) — anonymous practitioner posts, December 2025–April 2026.</li>
+    <li>Marketing Brew — <em>How Meta's AI push is changing ad creation.</em> April 2026. Source for Andromeda system mechanics, Advantage+ adoption levels (60–70% of agency Meta spend), agency media-buyer quotes on client resistance to AI creative, Meta's stated end-of-2026 target for full ad-creation automation.</li>
+    <li>Yellowjack Media / digital advertising trade press — Google AI Max GA, 15 April 2026; Performance Max driving 62% of Google ad clicks (Feb 2026 data).</li>
+    <li>Entrustech / industry analyst summaries — Meta projected to surpass Google in global digital ad revenue in 2026 (~$243.5bn vs $239.5bn). Meta + Google + Amazon controlling more than 60% of global digital ad spend.</li>
+    <li>Campaign US / PR Week / Storyboard18 — coverage of 3 February 2026 holding-company sell-off following Anthropic's Claude "Cowork" plugin release. Source for Omnicom −11.15%, WPP −10.13%, Publicis −9.24%, Havas −7.48% one-day declines.</li>
+    <li>Barclays — buy-side investor survey, published 3 February 2026. Ranked WPP, Omnicom, Publicis the top three "AI losers" in European media.</li>
+    <li>Jamie MacEwan / Enders Analysis — senior media analyst quoted in Campaign US, February 2026, on the structural exposure of agencies to platform consolidation.</li>
+    <li>Financial Times — April 2026 reporting on the future of marketing. Source for Arthur Sadoun's "more disruption in 12 months" quote, Mark Read's "not where agencies make the money any more" comment, and the data point that more than two-thirds of UK media spend now goes directly to tech platforms, bypassing media agencies entirely.</li>
+    <li>Financialcontent / MarketMinute — coverage of Omnicom's $5bn share repurchase authorisation, 18–19 February 2026; UBS price-target revisions following the announcement; the planned 9–11% share-count reduction by end of 2026.</li>
+    <li>Seeking Alpha — analyst notes on WPP stock down 70% after losing Mars and PepsiCo as clients (February 2026).</li>
+    <li>Forrester — <em>Predictions 2026: Marketing Agencies</em> (Jay Pattisall, principal analyst). October 2025. Source for "agencies will resign their agency in 2026," 15% agency-job-loss prediction, 8% holdco headcount cuts in 2025, 78% of top 80 digital media agencies on PE/VC money, and the unattributed quote "By 2028, we'll double profits and halve the people."</li>
+    <li>Forrester — <em>Predictions 2026: Technology &amp; Security</em> (Sharyn Leaver, chief research officer). October 2025. Source for the 25% deferral of AI spend into 2027 and the "AI hype period ends" framing.</li>
+    <li>Forrester — <em>Three Questions That Will Define AI In 2026</em> and the State of AI Survey 2025 (1,400+ AI decision-makers). Source for 15% EBITDA-lift figure and 48% of firms having cut headcount due to AI.</li>
+    <li>Forrester — <em>2026 B2C Marketing Predictions.</em> Source for the 30% display ad budget drop forecast as consumers leave the open web.</li>
+    <li>The Drum — <em>Forrester predicts 15% agency job losses in 2026.</em> 3 October 2025. Coverage of the Pattisall report and the holding-company-CEO quote.</li>
+    <li>Interactive Advertising Bureau (IAB) / Sonata Insights — 2026 study showing 82% of advertising executives believe Gen Z is positive about AI-generated ads, while only 45% of Gen Z respondents report positive sentiment. Cited in PAGE Magazine (February 2026) and Digiday.</li>
+    <li>Gartner — 2026 consumer survey, US: 50% of consumers prefer brands that don't use generative AI in customer-facing messaging. Cited in Klaviyo Consumer Trust report.</li>
+    <li>Klaviyo — <em>2026 AI Consumer Trends Report.</em> Source for the 13% complete-trust figure, 32% trust-penalty figure, the "1 in 5 see slop weekly" data point, and APAC vs. US vs. EU regional trust breakdown.</li>
+    <li>EIN Presswire / Mojo Creative analysis (April 2026) — synthesis of multiple consumer studies showing 20–35% engagement penalty for content perceived as AI-generated, the 50% → 19% collapse in consumer enthusiasm for AI between 2024 and 2026, and the 54% AI-fatigue figure.</li>
+    <li>PAGE Magazine — <em>Gucci's AI Backlash Signals A Deeper Trust Crisis In Advertising.</em> 27 February 2026. Coverage of the 25 February Gucci AI campaign backlash on the brand's own Instagram comments.</li>
+    <li>Ipsos — Consumer Tracker survey, January–February 2026. 63% of US adults say ads in AI search results would make them trust those results less. Cited in eMarketer.</li>
+    <li>Marketing-Interactive (March 2026) — Klaviyo APAC analysis: only 5% of APAC consumers fully trust AI-generated brand content (vs. 12% US, 16% Europe).</li>
+    <li>Digiday — <em>Backlash grows against AI slop, but marketers remain unfazed.</em> November 2025. The disconnect between consumer sentiment and marketer behaviour.</li>
+    <li>Kate O'Neill / KO Insights — <em>The Authenticity Premium: Why Consumers Are Rejecting AI-Generated Content.</em> January 2026. Synthesis of the AI-authorship effect literature.</li>
+    <li>Nuremberg Institute for Market Decisions — 2025 study on AI-labelling effects on advertising attitude and purchase intent. Cited in O'Neill, K., <em>The Authenticity Premium.</em></li>
+    <li>Journal of Business Research — 2025 studies on AI-authorship effect; consumer judgment of AI-written emotional marketing as inauthentic, triggering "moral disgust."</li>
+  </ol>
+</section>
+
+<script>
+  // No-op — diagnostic removed in v6.1
+</script>
+
+</body>
+</html>
